@@ -37,8 +37,8 @@
 ## Recent Activity
 
 <!-- recent-activity:start -->
-- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — Agent sessions and dashboard access get clearer boundaries
-  An open change keeps each agent session inside its own project, so one run cannot reach another project's materials. The dashboard now requires a signed-in person before anyone can create work or read project data.
+- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — Sessions stay inside their own project, and anonymous visitors stop getting system access
+  A model session could previously read or overwrite other projects' workspaces and credentials; each session is now contained to its own project directory with direct write, search and script tools removed. The dashboard had handed anonymous requests a shared system token able to create projects and spend quota; it now answers 401 and requires sign-in.
   [Isolate agent sessions to project workspaces](https://github.com/fworks-tech/atlaslink/pull/422) · [Require user auth at dashboard bff](https://github.com/fworks-tech/atlaslink/pull/418)
 
 - [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — Release prep gives the demo saves that survive crashes and steadier long missions.
@@ -53,8 +53,8 @@
   Chats label themselves as thinking, fetching a host, or running code instead of bare dots, and workspaces show when a tool is in progress. Pressing Stop marks any in-flight work as stopped rather than leaving it looking alive, and documentation search now runs read-only with a cap.
   [Show thinking and exploring status labels during chats](https://github.com/fworks-tech/agenthood-site/pull/373) · [Mark running tool calls as error on Stop](https://github.com/fworks-tech/agenthood-site/pull/374)
 
-- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — One shared data shape now spans the dashboard's old and new screens
-  News dates that used to appear blank now fill in, and the rebuilt interface reads the same field names the existing service sends. Scan history and upload progress are the next screens being wired up, with the pieces in place but not yet visible.
+- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — News dates render again, and the scans engine waits only for its interface
+  Blank news dates traced to a Python response using snake_case where the shared contract expects camelCase; a regression test now pins the full item shape. Scans and upload-progress state are merged with cursor pagination and abortable uploads, and no screen reads them yet.
   [Align Python news timestamps with shared contract](https://github.com/fworks-tech/chaintelescope/pull/208) · [Add scans and upload progress store](https://github.com/fworks-tech/chaintelescope/pull/215)
 <!-- recent-activity:end -->
 
