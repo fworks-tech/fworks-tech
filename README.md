@@ -41,12 +41,12 @@
   Saving survives a crash now, with backups and slot checks, and story choices are re-approved when they actually apply. Long missions hold up better since blood pools and enemy sight stop piling up without limit, while story content moves into data.
   [Make the demo release-ready](https://github.com/fworks-tech/deadhours-demo/pull/20) · [Static decals with cap, lighter enemy perception, single zombie draw](https://github.com/fworks-tech/deadhours-demo/pull/26)
 
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Team health readouts now match the fight, and mob damage shows up.
-  The enemy panel had been showing the player's team during opponent turns; it now opposes whichever team is acting. Damage from mobs registers on the bars and in the log, so health no longer drops with nothing to explain it.
-  [Oppose the displayed team in the enemy HUD panel](https://github.com/fworks-tech/wormage-demo/pull/345) · [Keep team HP totals consistent and surface mob hits](https://github.com/fworks-tech/wormage-demo/pull/343)
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — CPU teams now test each shot from where the worm actually stands
+  CPU teams check a planned shot from the real firing position, so they stop firing into their own terrain, and a blocked turn keeps its clock instead of stalling. Online matches also save cleanly again, so an unlimited weapon no longer breaks a turn partway through.
+  [Validate CPU shots from the firing pose](https://github.com/fworks-tech/wormage-demo/pull/326) · [Persist online snapshot without non-finite ammo](https://github.com/fworks-tech/wormage-demo/pull/321)
 
-- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Studio chats now say what they're doing instead of showing bare typing dots.
-  Chats label themselves as thinking, fetching a host, or running code, and workspaces show when a tool is in progress. Pressing stop marks whatever was running as stopped rather than leaving it looking alive.
+- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Studio chats now say what they're doing, and Stop truly halts it
+  Chats label themselves as thinking, fetching a host, or running code instead of bare dots, and workspaces show when a tool is in progress. Pressing Stop marks any in-flight work as stopped rather than leaving it looking alive, and documentation search now runs read-only with a cap.
   [Show thinking and exploring status labels during chats](https://github.com/fworks-tech/agenthood-site/pull/373) · [Mark running tool calls as error on Stop](https://github.com/fworks-tech/agenthood-site/pull/374)
 <!-- recent-activity:end -->
 
