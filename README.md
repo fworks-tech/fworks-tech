@@ -41,13 +41,21 @@
   An open change keeps each agent session inside its own project, so one run cannot reach another project's materials. The dashboard now requires a signed-in person before anyone can create work or read project data.
   [Isolate agent sessions to project workspaces](https://github.com/fworks-tech/atlaslink/pull/422) · [Require user auth at dashboard bff](https://github.com/fworks-tech/atlaslink/pull/418)
 
-- [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — Dead Hours now leads with the player experience
-  The project overview leads with the story, controls, and art pipeline, and the WASD controls are documented again. Save loading and choice recovery also got tighter handling, so returning to a chapter is less likely to lose your place.
-  [Present Dead Hours as a game-first project](https://github.com/fworks-tech/deadhours-demo/pull/31) · [Close inherited coderabbit findings](https://github.com/fworks-tech/deadhours-demo/pull/33)
+- [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — Release prep gives the demo saves that survive crashes and steadier long missions.
+  Saving survives a crash now, with backups and slot checks, and story choices are re-approved when they actually apply. Long missions hold up better since blood pools and enemy sight stop piling up without limit, while story content moves into data.
+  [Make the demo release-ready](https://github.com/fworks-tech/deadhours-demo/pull/20) · [Static decals with cap, lighter enemy perception, single zombie draw](https://github.com/fworks-tech/deadhours-demo/pull/26)
 
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Health totals and the enemy panel now tell the same story
-  Mob hits now appear in health bars and the combat log, so damage has a visible cause instead of silent movement. During enemy turns, the side panel also shows the opposing team rather than repeating yours.
-  [Keep team HP totals consistent and surface mob hits](https://github.com/fworks-tech/wormage-demo/pull/343) · [Oppose the displayed team in the enemy HUD panel](https://github.com/fworks-tech/wormage-demo/pull/345)
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — CPU teams now test each shot from where the worm actually stands
+  CPU teams check a planned shot from the real firing position, so they stop firing into their own terrain, and a blocked turn keeps its clock instead of stalling. Online matches also save cleanly again, so an unlimited weapon no longer breaks a turn partway through.
+  [Validate CPU shots from the firing pose](https://github.com/fworks-tech/wormage-demo/pull/326) · [Persist online snapshot without non-finite ammo](https://github.com/fworks-tech/wormage-demo/pull/321)
+
+- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Studio chats now say what they're doing, and Stop truly halts it
+  Chats label themselves as thinking, fetching a host, or running code instead of bare dots, and workspaces show when a tool is in progress. Pressing Stop marks any in-flight work as stopped rather than leaving it looking alive, and documentation search now runs read-only with a cap.
+  [Show thinking and exploring status labels during chats](https://github.com/fworks-tech/agenthood-site/pull/373) · [Mark running tool calls as error on Stop](https://github.com/fworks-tech/agenthood-site/pull/374)
+
+- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — One shared data shape now spans the dashboard's old and new screens
+  News dates that used to appear blank now fill in, and the rebuilt interface reads the same field names the existing service sends. Scan history and upload progress are the next screens being wired up, with the pieces in place but not yet visible.
+  [Align Python news timestamps with shared contract](https://github.com/fworks-tech/chaintelescope/pull/208) · [Add scans and upload progress store](https://github.com/fworks-tech/chaintelescope/pull/215)
 <!-- recent-activity:end -->
 
 ---
