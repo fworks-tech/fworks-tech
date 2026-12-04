@@ -21,8 +21,6 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 ORG = "fworks-tech"
-TOP_N = 3
-CANDIDATE_N = 6
 WINDOW_DAYS = 14
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
@@ -396,8 +394,6 @@ def discover_repos(events):
             continue
         seen.add(repo_full)
         repos.append((repo_short, repo_full))
-        if len(repos) >= CANDIDATE_N:
-            break
     return repos
 
 
@@ -405,7 +401,7 @@ def build_items(events, token=None):
     """Select the most substantive repos and assemble their LLM items.
 
     Repos with no signals are dropped; the rest are ranked by signal
-    weight and recency, capped at TOP_N, then shown newest first.
+    weight and recency, then shown newest first.
     """
     items = []
     for repo_short, repo_full in discover_repos(events):
@@ -426,7 +422,6 @@ def build_items(events, token=None):
             }
         )
     items.sort(key=lambda item: (item["score"], item["latest"]), reverse=True)
-    items = items[:TOP_N]
     items.sort(key=lambda item: item["latest"], reverse=True)
     return items
 

@@ -385,7 +385,7 @@ class TestBuildItems(unittest.TestCase):
         self.assertEqual(items[0]["description"], "A repo")
         self.assertEqual(items[0]["topics"], ["x"])
 
-    def test_caps_top_n_and_orders_newest_first(self):
+    def test_includes_every_repo_with_signals_and_orders_newest_first(self):
         events = [self.event(f"fworks-tech/r{i}") for i in range(4)]
 
         def fake_signals(repo_full, token):
@@ -407,8 +407,16 @@ class TestBuildItems(unittest.TestCase):
                     u, "fetch_repo_meta", return_value={"description": "", "topics": []}
                 ):
             items = u.build_items(events, "token")
-        self.assertEqual(len(items), u.TOP_N)
-        self.assertEqual([item["repo"] for item in items], ["r3", "r2", "r1"])
+        self.assertEqual(len(items), 4)
+        self.assertEqual([item["repo"] for item in items], ["r3", "r2", "r1", "r0"])
+
+    def test_discover_repos_does_not_stop_at_a_fixed_candidate_limit(self):
+        events = [self.event(f"fworks-tech/r{i}") for i in range(8)]
+
+        self.assertEqual(
+            [repo for repo, _ in u.discover_repos(events)],
+            [f"r{i}" for i in range(8)],
+        )
 
 
 class TestValidateEntry(unittest.TestCase):
