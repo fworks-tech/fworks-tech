@@ -37,17 +37,25 @@
 ## Recent Activity
 
 <!-- recent-activity:start -->
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Computer opponents now bring distinct personalities to each match.
-  Four styles — textbook, gremlin, scout and devil — change how much each side weighs threats, rope, pickups and exploring, and one match can give each machine team its own style. The menu now sets how many people are playing and lets each team pick a color.
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Each computer opponent in the artillery game can now play with its own personality
+  A match can mix a devil with a scout, and every AI team settles on its own style when planning a shot and again when rechecking it. The menu now sets how many people are playing, fills the rest with computers, and lets each team pick a color.
   [Per-match CPU personality profiles](https://github.com/fworks-tech/wormage-demo/pull/381) · [Explicit human/CPU mix and team customization](https://github.com/fworks-tech/wormage-demo/pull/379)
 
-- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Chat in the Studio now marks @mentions as colored pills.
-  User mentions read amber and agent mentions read indigo, so it is clear who a message is addressed to. The Studio can also search the documentation and open a single page from it.
-  [Render inline @mentions as distinct pills](https://github.com/fworks-tech/agenthood-site/pull/382) · [Add same-app readOnly docs MCP route](https://github.com/fworks-tech/agenthood-site/pull/375)
+- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Mentions in chat are now highlighted, and Stop leaves nothing looking busy
+  When an agent addresses you by name, the mention appears as its own colored mark instead of plain text, so it is easy to see who is being spoken to. Pressing Stop now marks work that was still running as stopped instead of leaving it looking active.
+  [Render inline @mentions as distinct pills](https://github.com/fworks-tech/agenthood-site/pull/382) · [Mark running tool calls as error on Stop](https://github.com/fworks-tech/agenthood-site/pull/374)
 
-- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — Agent sessions are now confined to their own project workspace.
-  A run can no longer reach the host's source, credentials or another project's work. The dashboard now asks for a signed-in user before it acts; before, any visitor could start projects and spend provider quota.
+- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — The truck routing demo can now open with no server behind it
+  An open change turns the live site into a self-contained page: a sample route plan and a shifting forecast come from the browser itself. Local work and the automated checks still go through the real service.
+  [Add no-backend demo mode with MSW browser worker](https://github.com/fworks-tech/trucksafe/pull/28)
+
+- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — Each agent session is now confined to its own project
+  Work done for one project can no longer reach another project's data or the machine it runs on. The dashboard also now asks who you are before anything is created, read, or sent to an AI provider.
   [Isolate agent sessions to project workspaces](https://github.com/fworks-tech/atlaslink/pull/422) · [Require user auth at dashboard bff](https://github.com/fworks-tech/atlaslink/pull/418)
+
+- [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — Dead Hours now proves a fight actually works before each release
+  An automated run plays a short combat encounter so a broken build is caught early, and the iOS export steps now match the supported signing path. The project also reads as a game first, with the story, controls and art described from the player's side.
+  [Strengthen release validation and iOS export](https://github.com/fworks-tech/deadhours-demo/pull/28) · [Present Dead Hours as a game-first project](https://github.com/fworks-tech/deadhours-demo/pull/31)
 <!-- recent-activity:end -->
 
 ---
