@@ -23,39 +23,23 @@
 | Repository | Description | Last Update |
 |---|---|---|
 | [flabs.tech](https://github.com/fworks-tech/flabs.tech) | Next.js 16 portfolio and engineering playground — Mantine UI, MDX blog, dynamic OG images, AI assistant, browser quiz, Vitest + Playwright, Storybook 10, axe-core WCAG 2.1 AA checks and Lighthouse CI. Live at [flabs.tech](https://flabs.tech) | 11/15/2026 |
-| [agenthood](https://github.com/fworks-tech/agenthood) | Open-source AI engineering team — 20 portable SKILL.md members, an autonomous TypeScript runtime/CLI, MCP tools and tamper-evident decision provenance, with a companion browser Studio. Published on [npm](https://www.npmjs.com/package/agenthood) | 11/25/2026 |
+| [agenthood](https://github.com/fworks-tech/agenthood) | Open-source AI engineering team — 20 portable SKILL.md members, an autonomous TypeScript runtime/CLI, MCP tools and tamper-evident decision provenance, with a companion browser Studio. Published on [npm](https://www.npmjs.com/package/agenthood) | 12/04/2026 |
 | [agenthood-site](https://github.com/fworks-tech/agenthood-site) | Official Agenthood platform — documentation, Academy and a live browser Studio for chatting with 20 AI members and orchestrating multi-agent workspaces. Live at [agenthood.flabs.tech](https://agenthood.flabs.tech) | 12/01/2026 |
 | [atlaslink](https://github.com/fworks-tech/atlaslink) | *(experimental)* Agenthood-powered shared workspace for live human–AI task sessions, with a visual agent DAG, SSE/WebSocket updates, human approval gates and durable SQLite/Postgres storage. Live at [atlas.flabs.tech](https://atlas.flabs.tech) | 11/29/2026 |
-| [chaintelescope](https://github.com/fworks-tech/chaintelescope) | *(under refactor)* Crypto intelligence dashboard — live price trends, watchlists, threshold alerts, RSS news, risk panels and a dashboard-grounded AI assistant in the Streamlit app; a Hapi.js/TypeScript API and React 19 + Vite client are replacing it screen by screen. Live at [chaintelescope.flabs.tech/](https://chaintelescope.flabs.tech/) | 11/28/2026 |
-| [wormage-demo](https://github.com/fworks-tech/wormage-demo) | *(playable demo)* Turn-based browser artillery with 2–4 teams, three worms per team by default, destructible pixel terrain, wind-aware ballistics and AI opponents that forward-simulate the same physics. Built with React 18, strict TypeScript and PixiJS. Live at [wormage.flabs.tech](https://wormage.flabs.tech) | 12/01/2026 |
+| [chaintelescope](https://github.com/fworks-tech/chaintelescope) | *(under refactor)* Crypto intelligence dashboard — live price trends, watchlists, threshold alerts, RSS news, risk panels and a dashboard-grounded AI assistant in the Streamlit app; a Hapi.js/TypeScript API and React 19 + Vite client are replacing it screen by screen. Live at [chaintelescope.flabs.tech/](https://chaintelescope.flabs.tech/) | 12/05/2026 |
+| [wormage-demo](https://github.com/fworks-tech/wormage-demo) | *(playable demo)* Turn-based browser artillery with 2–4 teams, three worms per team by default, destructible pixel terrain, wind-aware ballistics and AI opponents that forward-simulate the same physics. Built with React 18, strict TypeScript and PixiJS. Live at [wormage.flabs.tech](https://wormage.flabs.tech) | 12/05/2026 |
 | [deeptales](https://github.com/fworks-tech/deeptales) | *(under development)* Godot 4.x horror game generator and authoring Studio — three genre blueprints, five visual styles, branching stories, consequence-driven gameplay and story/art/audio tooling. Live at [deeptales.flabs.tech](https://deeptales.flabs.tech) | 11/06/2026 |
 | [kurio-marketplace](https://github.com/fworks-tech/kurio-marketplace) | *(portfolio demo)* NFT marketplace frontend — React 19 + TypeScript, TanStack Router/Query, Tailwind v4 + shadcn/ui and Socket.IO events over browser-only MSW REST/WebSocket mocks, with Vitest and Playwright coverage. Live at [kurio-marketplace-theta.vercel.app](https://kurio-marketplace-theta.vercel.app) | 11/04/2026 |
-| [trucksafe](https://github.com/fworks-tech/trucksafe) | *(portfolio demo)* Weather-aware truck route planner — Django API and React/MapLibre UI comparing three routes with deterministic weather/load risk rules, checkpoint ETAs, risk segments and a 0–48h forecast heatmap. Demo weather is simulated. Live at [trucksafe.flabs.tech](https://trucksafe.flabs.tech/) | 10/14/2026 |
+| [trucksafe](https://github.com/fworks-tech/trucksafe) | *(portfolio demo)* Weather-aware truck route planner — Django API and React/MapLibre UI comparing three routes with deterministic weather/load risk rules, checkpoint ETAs, risk segments and a 0–48h forecast heatmap. Demo weather is simulated. Live at [trucksafe.flabs.tech](https://trucksafe.flabs.tech/) | 12/04/2026 |
 
 ---
 
 ## Recent Activity
 
 <!-- recent-activity:start -->
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Each computer opponent in the artillery game can now play with its own personality
-  A match can mix a devil with a scout, and every AI team settles on its own style when planning a shot and again when rechecking it. The menu now sets how many people are playing, fills the rest with computers, and lets each team pick a color.
-  [Per-match CPU personality profiles](https://github.com/fworks-tech/wormage-demo/pull/381) · [Explicit human/CPU mix and team customization](https://github.com/fworks-tech/wormage-demo/pull/379)
-
-- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Mentions in chat are now highlighted, and Stop leaves nothing looking busy
-  When an agent addresses you by name, the mention appears as its own colored mark instead of plain text, so it is easy to see who is being spoken to. Pressing Stop now marks work that was still running as stopped instead of leaving it looking active.
-  [Render inline @mentions as distinct pills](https://github.com/fworks-tech/agenthood-site/pull/382) · [Mark running tool calls as error on Stop](https://github.com/fworks-tech/agenthood-site/pull/374)
-
-- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — The truck routing demo can now open with no server behind it
-  An open change turns the live site into a self-contained page: a sample route plan and a shifting forecast come from the browser itself. Local work and the automated checks still go through the real service.
-  [Add no-backend demo mode with MSW browser worker](https://github.com/fworks-tech/trucksafe/pull/28)
-
-- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — Each agent session is now confined to its own project
-  Work done for one project can no longer reach another project's data or the machine it runs on. The dashboard also now asks who you are before anything is created, read, or sent to an AI provider.
-  [Isolate agent sessions to project workspaces](https://github.com/fworks-tech/atlaslink/pull/422) · [Require user auth at dashboard bff](https://github.com/fworks-tech/atlaslink/pull/418)
-
-- [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — Dead Hours now proves a fight actually works before each release
-  An automated run plays a short combat encounter so a broken build is caught early, and the iOS export steps now match the supported signing path. The project also reads as a game first, with the story, controls and art described from the player's side.
-  [Strengthen release validation and iOS export](https://github.com/fworks-tech/deadhours-demo/pull/28) · [Present Dead Hours as a game-first project](https://github.com/fworks-tech/deadhours-demo/pull/31)
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Comic speech bubbles arrive while a compact match display takes shape.
+  Worms react to turns, hurt, death and victory with bubbles that follow a priority order and cap at three at once. An in-progress update folds enemy cards into a thin row with a kills-and-alive badge, and tapping the row shows full cards for the turn.
+  [Pixi speech bubbles with deterministic queue](https://github.com/fworks-tech/wormage-demo/pull/406) · [Add compact HUD density with status badge](https://github.com/fworks-tech/wormage-demo/pull/413)
 <!-- recent-activity:end -->
 
 ---
@@ -195,4 +179,4 @@
 
 ---
 
-*Last updated: Dec 4, 2026
+*Last updated: Dec 5, 2026
