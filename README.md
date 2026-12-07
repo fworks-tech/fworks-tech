@@ -27,7 +27,7 @@
 | [agenthood-site](https://github.com/fworks-tech/agenthood-site) | Official Agenthood platform — documentation, Academy and a live browser Studio for chatting with 20 AI members and orchestrating multi-agent workspaces. Live at [agenthood.flabs.tech](https://agenthood.flabs.tech) | 12/01/2026 |
 | [atlaslink](https://github.com/fworks-tech/atlaslink) | *(experimental)* Agenthood-powered shared workspace for live human–AI task sessions, with a visual agent DAG, SSE/WebSocket updates, human approval gates and durable SQLite/Postgres storage. Live at [atlas.flabs.tech](https://atlas.flabs.tech) | 11/29/2026 |
 | [chaintelescope](https://github.com/fworks-tech/chaintelescope) | *(under refactor)* Crypto intelligence dashboard — live price trends, watchlists, threshold alerts, RSS news, risk panels and a dashboard-grounded AI assistant in the Streamlit app; a Hapi.js/TypeScript API and React 19 + Vite client are replacing it screen by screen. Live at [chaintelescope.flabs.tech/](https://chaintelescope.flabs.tech/) | 12/05/2026 |
-| [wormage-demo](https://github.com/fworks-tech/wormage-demo) | *(playable demo)* Turn-based browser artillery with 2–4 teams, three worms per team by default, destructible pixel terrain, wind-aware ballistics and AI opponents that forward-simulate the same physics. Built with React 18, strict TypeScript and PixiJS. Live at [wormage.flabs.tech](https://wormage.flabs.tech) | 12/05/2026 |
+| [wormage-demo](https://github.com/fworks-tech/wormage-demo) | *(playable demo)* Turn-based browser artillery with 2–4 teams, three worms per team by default, destructible pixel terrain, wind-aware ballistics and AI opponents that forward-simulate the same physics. Built with React 18, strict TypeScript and PixiJS. Live at [wormage.flabs.tech](https://wormage.flabs.tech) | 12/07/2026 |
 | [deeptales](https://github.com/fworks-tech/deeptales) | *(under development)* Godot 4.x horror game generator and authoring Studio — three genre blueprints, five visual styles, branching stories, consequence-driven gameplay and story/art/audio tooling. Live at [deeptales.flabs.tech](https://deeptales.flabs.tech) | 11/06/2026 |
 | [kurio-marketplace](https://github.com/fworks-tech/kurio-marketplace) | *(portfolio demo)* NFT marketplace frontend — React 19 + TypeScript, TanStack Router/Query, Tailwind v4 + shadcn/ui and Socket.IO events over browser-only MSW REST/WebSocket mocks, with Vitest and Playwright coverage. Live at [kurio-marketplace-theta.vercel.app](https://kurio-marketplace-theta.vercel.app) | 11/04/2026 |
 | [trucksafe](https://github.com/fworks-tech/trucksafe) | *(portfolio demo)* Weather-aware truck route planner — Django API and React/MapLibre UI comparing three routes with deterministic weather/load risk rules, checkpoint ETAs, risk segments and a 0–48h forecast heatmap. Demo weather is simulated. Live at [trucksafe.flabs.tech](https://trucksafe.flabs.tech/) | 12/04/2026 |
@@ -37,33 +37,33 @@
 ## Recent Activity
 
 <!-- recent-activity:start -->
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Worms now speak in comic bubbles, and the heads-up display can shrink to a thin row
-  Turn, hurt, mob and victory lines appear above each worm from a fixed, repeatable queue, so the same moment plays the same way twice. A compact layout keeps enemy cards as a slim row with a kill counter, and a tap peeks at the full cards for the turn.
+- [**agenthood**](https://github.com/fworks-tech/agenthood) — Remote skill responses and agent messages now stop at a size limit
+  An unfinished message, or one with no trustworthy length, could grow in memory without bound, so oversized input is now rejected as it streams in. A pass during the 4.5.1 release also keeps dollar signs in secrets literal and stops forwarded headers leaving their configured host.
+  [Bound remote and MCP input sizes](https://github.com/fworks-tech/agenthood/pull/1187) · [Apply 4.5 audit findings](https://github.com/fworks-tech/agenthood/pull/1181)
+
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Worms now speak in comic bubbles, and the corner display can shrink
+  Turn, hurt, death and victory lines appear as world-space bubbles, capped at three at once and picked by a fixed queue rather than chance. A compact layout keeps your active worm card while collapsing enemies into names, health and a kills-alive count.
   [Pixi speech bubbles with deterministic queue](https://github.com/fworks-tech/wormage-demo/pull/406) · [Add compact HUD density with status badge](https://github.com/fworks-tech/wormage-demo/pull/413)
 
-- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Mentions in chat now read as coloured pills, and stopped work no longer looks alive
-  Names of people and agents stand apart from the surrounding text in chat and workspace turns, so it is easy to see who is being addressed. Hitting stop now marks in-flight tool calls as stopped instead of showing activity that has already ended.
+- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Chat mentions render as distinct pills, and Stop no longer leaves work alive
+  Assistant turns address you by name with @user, so those mentions now get their own amber pill while agent mentions show in indigo. Pressing Stop marks anything still running as stopped instead of showing it in progress forever.
   [Render inline @mentions as distinct pills](https://github.com/fworks-tech/agenthood-site/pull/382) · [Mark running tool calls as error on Stop](https://github.com/fworks-tech/agenthood-site/pull/374)
 
-- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Paper trading now has somewhere to keep strategies, runs and ledgers
-  Each person's simulated trading data is stored separately, and runs move through defined states before the simulation engine itself lands. Market candles for the top ten coins now come from public exchange and ranking sources, normalised into one shape.
+- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Paper trading gains durable storage, fed by one shared market data layer
+  Strategies, runs, portfolios, orders and fills now have owner-isolated storage ready for the simulation engine to fill. A read-only source ranks the top ten pairs and pulls price history, flagging gaps, stale prices and rate limits as it goes.
   [Add persistence for strategies runs and ledger](https://github.com/fworks-tech/chaintelescope/pull/231) · [Provide normalized top-10 ohlcv data](https://github.com/fworks-tech/chaintelescope/pull/230)
 
-- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — Agent sessions are now boxed into their own project workspaces
-  A model working on one project can no longer reach the host's own source, credentials, or another tenant's workspace. The dashboard also requires a signed-in person, closing a path where an anonymous visitor could act with full access.
+- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — Each agent session now stays inside its own project workspace
+  Sessions used to share a working directory with the host and other tenants, so one could read or overwrite unrelated work; they are now contained at that boundary. The dashboard also stopped handing its shared token to requests with no signed-in user.
   [Isolate agent sessions to project workspaces](https://github.com/fworks-tech/atlaslink/pull/422) · [Require user auth at dashboard bff](https://github.com/fworks-tech/atlaslink/pull/418)
 
-- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — The routing demo now runs as a static site, with weather and routes served in the browser
-  One switch swaps the live backend for a mock that returns a fixed route plan and a shifting forty-eight hour forecast grid, loaded only when the demo is on. Local development and the browser checks keep pointing at the real service.
+- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — The routing demo now runs with no server behind it
+  A switch makes the app answer its own route plan and weather grid from a mock worker instead of the Django backend, so the whole thing ships as a static bundle with nothing else to host. Local work and end-to-end checks still point at the real backend.
   [Add no-backend demo mode with MSW browser worker](https://github.com/fworks-tech/trucksafe/pull/28)
 
-- [**agenthood**](https://github.com/fworks-tech/agenthood) — Oversized remote responses and MCP messages are now cut off before they fill memory
-  Incoming skill data stops at a one mebibyte ceiling, and MCP messages that never end are rejected; the MCP metadata also reports the current version. This arrived as 4.5.1.
-  [Bound remote and MCP input sizes](https://github.com/fworks-tech/agenthood/pull/1187) · [v4.5.1](https://github.com/fworks-tech/agenthood/releases/tag/v4.5.1)
-
-- [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — The game's startup order and scene transitions are now written down for the record
-  Three short records capture how the game boots, how scene changes queue, and how story checkpoints are indexed, so later changes have something to check against. Release passes also run a short combat sequence rather than static checks alone.
-  [Record core runtime architecture](https://github.com/fworks-tech/deadhours-demo/pull/35) · [Strengthen release validation and iOS export](https://github.com/fworks-tech/deadhours-demo/pull/28)
+- [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — Save loading and choice recovery get sturdier ahead of release
+  The remaining review findings from earlier work are closed, with save loading, choice recovery and story validation now backed by regression checks. Release validation adds a headless combat run, and the iOS export guide matches a workflow that actually produces the app.
+  [Close inherited coderabbit findings](https://github.com/fworks-tech/deadhours-demo/pull/33) · [Strengthen release validation and iOS export](https://github.com/fworks-tech/deadhours-demo/pull/28)
 <!-- recent-activity:end -->
 
 ---
