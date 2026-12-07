@@ -397,14 +397,43 @@ def discover_repos(events):
     return repos
 
 
+def fetch_recent_repos(token, limit=30):
+    """Public org repos sorted by recent push, used to broaden discovery."""
+    if not token:
+        return []
+    data = api_get(
+        f"https://api.github.com/users/{ORG}/repos"
+        f"?type=public&sort=pushed&direction=desc&per_page={limit}",
+        token,
+    )
+    if not isinstance(data, list):
+        return []
+    repos = []
+    for repo in data:
+        name = (repo or {}).get("name", "")
+        full = (repo or {}).get("full_name", "")
+        if not name or not full.startswith(f"{ORG}/") or name == ORG:
+            continue
+        repos.append((name, full))
+    return repos
+
+
 def build_items(events, token=None):
     """Select the most substantive repos and assemble their LLM items.
 
     Repos with no signals are dropped; the rest are ranked by signal
     weight and recency, then shown newest first.
     """
+    candidates = discover_repos(events)
+    seen = {full for _, full in candidates}
+    for repo_short, repo_full in fetch_recent_repos(token):
+        if repo_full in seen:
+            continue
+        seen.add(repo_full)
+        candidates.append((repo_short, repo_full))
+
     items = []
-    for repo_short, repo_full in discover_repos(events):
+    for repo_short, repo_full in candidates:
         signals = collect_signals(repo_full, token)
         if not signals:
             continue

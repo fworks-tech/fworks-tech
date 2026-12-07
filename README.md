@@ -37,17 +37,33 @@
 ## Recent Activity
 
 <!-- recent-activity:start -->
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Worms now shout comic speech bubbles during battle, and victory screens tell the truth.
-  Battle chatter appears as comic bubbles above the worms for turns, hits, deaths and wins, capped so the screen stays readable. The result screen also stopped claiming a full wipeout when a match actually ends with a single leader kill.
-  [Pixi speech bubbles with deterministic queue](https://github.com/fworks-tech/wormage-demo/pull/406) · [Honest assassinate copy, trim result card, explain modes](https://github.com/fworks-tech/wormage-demo/pull/408)
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Worms now speak in comic bubbles, and the heads-up display can shrink to a thin row
+  Turn, hurt, mob and victory lines appear above each worm from a fixed, repeatable queue, so the same moment plays the same way twice. A compact layout keeps enemy cards as a slim row with a kill counter, and a tap peeks at the full cards for the turn.
+  [Pixi speech bubbles with deterministic queue](https://github.com/fworks-tech/wormage-demo/pull/406) · [Add compact HUD density with status badge](https://github.com/fworks-tech/wormage-demo/pull/413)
 
-- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Paper trading now saves strategies and a ledger, with top-ten market data feeding it.
-  Simulated trades are getting a place to live: strategies, runs and a ledger are saved per owner, so a paper portfolio can be revisited instead of rebuilt. The price feed is now pinned to the ten largest coins with freshness checks, giving the simulation a steady, ranked set of candles.
+- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Mentions in chat now read as coloured pills, and stopped work no longer looks alive
+  Names of people and agents stand apart from the surrounding text in chat and workspace turns, so it is easy to see who is being addressed. Hitting stop now marks in-flight tool calls as stopped instead of showing activity that has already ended.
+  [Render inline @mentions as distinct pills](https://github.com/fworks-tech/agenthood-site/pull/382) · [Mark running tool calls as error on Stop](https://github.com/fworks-tech/agenthood-site/pull/374)
+
+- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Paper trading now has somewhere to keep strategies, runs and ledgers
+  Each person's simulated trading data is stored separately, and runs move through defined states before the simulation engine itself lands. Market candles for the top ten coins now come from public exchange and ranking sources, normalised into one shape.
   [Add persistence for strategies runs and ledger](https://github.com/fworks-tech/chaintelescope/pull/231) · [Provide normalized top-10 ohlcv data](https://github.com/fworks-tech/chaintelescope/pull/230)
 
-- [**agenthood**](https://github.com/fworks-tech/agenthood) — A new patch limits how much data a remote or MCP connection can feed the runtime.
-  Oversized responses and unterminated messages are rejected once they pass a fixed size limit, so a misbehaving connection cannot keep growing in memory. The same patch keeps secret values literal, stops configured headers from following redirects off their host, and reports the current version to connected tools.
-  [Bound remote and MCP input sizes](https://github.com/fworks-tech/agenthood/pull/1187) · [Apply 4.5 audit findings](https://github.com/fworks-tech/agenthood/pull/1181)
+- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — Agent sessions are now boxed into their own project workspaces
+  A model working on one project can no longer reach the host's own source, credentials, or another tenant's workspace. The dashboard also requires a signed-in person, closing a path where an anonymous visitor could act with full access.
+  [Isolate agent sessions to project workspaces](https://github.com/fworks-tech/atlaslink/pull/422) · [Require user auth at dashboard bff](https://github.com/fworks-tech/atlaslink/pull/418)
+
+- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — The routing demo now runs as a static site, with weather and routes served in the browser
+  One switch swaps the live backend for a mock that returns a fixed route plan and a shifting forty-eight hour forecast grid, loaded only when the demo is on. Local development and the browser checks keep pointing at the real service.
+  [Add no-backend demo mode with MSW browser worker](https://github.com/fworks-tech/trucksafe/pull/28)
+
+- [**agenthood**](https://github.com/fworks-tech/agenthood) — Oversized remote responses and MCP messages are now cut off before they fill memory
+  Incoming skill data stops at a one mebibyte ceiling, and MCP messages that never end are rejected; the MCP metadata also reports the current version. This arrived as 4.5.1.
+  [Bound remote and MCP input sizes](https://github.com/fworks-tech/agenthood/pull/1187) · [v4.5.1](https://github.com/fworks-tech/agenthood/releases/tag/v4.5.1)
+
+- [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — The game's startup order and scene transitions are now written down for the record
+  Three short records capture how the game boots, how scene changes queue, and how story checkpoints are indexed, so later changes have something to check against. Release passes also run a short combat sequence rather than static checks alone.
+  [Record core runtime architecture](https://github.com/fworks-tech/deadhours-demo/pull/35) · [Strengthen release validation and iOS export](https://github.com/fworks-tech/deadhours-demo/pull/28)
 <!-- recent-activity:end -->
 
 ---
@@ -187,4 +203,4 @@
 
 ---
 
-*Last updated: Dec 6, 2026
+*Last updated: Dec 7, 2026
