@@ -379,7 +379,8 @@ class TestBuildItems(unittest.TestCase):
                     u,
                     "fetch_repo_meta",
                     return_value={"description": "A repo", "topics": ["x"]},
-                ):
+                ), \
+                mock.patch.object(u, "fetch_recent_repos", return_value=[]):
             items = u.build_items(events, "token")
         self.assertEqual([item["repo"] for item in items], ["a"])
         self.assertEqual(items[0]["description"], "A repo")
@@ -405,7 +406,8 @@ class TestBuildItems(unittest.TestCase):
         with mock.patch.object(u, "collect_signals", side_effect=fake_signals), \
                 mock.patch.object(
                     u, "fetch_repo_meta", return_value={"description": "", "topics": []}
-                ):
+                ), \
+                mock.patch.object(u, "fetch_recent_repos", return_value=[]):
             items = u.build_items(events, "token")
         self.assertEqual(len(items), 4)
         self.assertEqual([item["repo"] for item in items], ["r3", "r2", "r1", "r0"])
@@ -417,6 +419,35 @@ class TestBuildItems(unittest.TestCase):
             [repo for repo, _ in u.discover_repos(events)],
             [f"r{i}" for i in range(8)],
         )
+
+    def test_build_items_includes_recent_org_repos_missing_from_events(self):
+        events = [self.event("fworks-tech/a")]
+
+        def fake_signals(repo_full, token):
+            date = "2026-08-19T09:00:00Z" if repo_full.endswith("/a") else "2026-08-18T09:00:00Z"
+            return [
+                {
+                    "id": "S1",
+                    "kind": "pr",
+                    "title": "T",
+                    "url": "u",
+                    "date": date,
+                    "context": "c",
+                    "weight": 2,
+                }
+            ]
+
+        with mock.patch.object(u, "collect_signals", side_effect=fake_signals), \
+                mock.patch.object(
+                    u, "fetch_repo_meta", return_value={"description": "", "topics": []}
+                ), \
+                mock.patch.object(
+                    u,
+                    "fetch_recent_repos",
+                    return_value=[("b", "fworks-tech/b"), ("a", "fworks-tech/a")],
+                ):
+            items = u.build_items(events, "token")
+        self.assertEqual([item["repo"] for item in items], ["a", "b"])
 
 
 class TestValidateEntry(unittest.TestCase):
