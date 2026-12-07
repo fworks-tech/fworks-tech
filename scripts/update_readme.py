@@ -612,6 +612,8 @@ SYSTEM_PROMPT = (
     "- links: 0 to 2 signal ids copied exactly from the ITEM (for example "
     "\"S1\"), in the order referenced. Never invent an id.\n\n"
     "RULES:\n"
+    "- Prefer the most visitor-visible or user-facing change when several "
+    "signals exist; lead with what someone can now see or do.\n"
     "- Ground every claim in the description or signals. Never infer "
     "motivation, users, metrics, or outcomes.\n"
     "- If the signals are routine maintenance only, say so in one sentence; "
