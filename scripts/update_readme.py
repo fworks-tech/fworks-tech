@@ -497,13 +497,17 @@ def sanitize_prose(text):
 
 def fallback_entry(item):
     """Deterministic entry used when the LLM is unavailable or rejected."""
-    headline = first_sentence(item.get("description", "")) or "Recent work"
-    signals = [s for s in item["signals"] if s["kind"] in ("pr", "release")]
+    signals = [s for s in item["signals"] if s["kind"] in ("pr", "release", "open_pr")]
     if not signals:
         signals = item["signals"]
+    headline = (signals[0]["title"] if signals else first_sentence(item.get("description", ""))) or "Recent work"
+    extra = [s["title"] for s in signals[1:3]]
+    body = "Also: " + "; ".join(extra) + "." if extra else (first_sentence(item.get("description", "")) or "")
+    if body == headline:
+        body = ""
     return {
-        "headline": headline,
-        "body": "",
+        "headline": headline[:HEADLINE_LIMIT],
+        "body": body[:BODY_LIMIT],
         "links": [s["id"] for s in signals[:2]],
     }
 
@@ -790,27 +794,31 @@ def write_entries(items):
         return []
     if not os.environ.get("OPENCODE_API_KEY"):
         return [None] * len(items)
-    try:
-        entries = _llm_entries(items)
-    except Exception as e:
-        print(f"LLM unavailable, using fallback text: {e}")
-        return [None] * len(items)
-    failed = [
-        i for i, entry in enumerate(entries) if validate_entry(items[i], entry)
-    ]
-    if not failed:
-        return entries
-    try:
-        retry = _llm_entries(
-            [items[i] for i in failed],
-            _retry_feedback(items, entries, failed),
-        )
-    except Exception as e:
-        print(f"LLM retry failed: {e}")
-        retry = []
-    for position, idx in enumerate(failed):
-        entry = retry[position] if position < len(retry) else None
-        entries[idx] = entry if not validate_entry(items[idx], entry) else None
+    entries = []
+    for start in range(0, len(items), 4):
+        chunk = items[start:start + 4]
+        try:
+            chunk_entries = _llm_entries(chunk)
+        except Exception as e:
+            print(f"LLM unavailable, using fallback text: {e}")
+            entries.extend([None] * len(chunk))
+            continue
+        failed = [
+            i for i, entry in enumerate(chunk_entries) if validate_entry(chunk[i], entry)
+        ]
+        if failed:
+            try:
+                retry = _llm_entries(
+                    [chunk[i] for i in failed],
+                    _retry_feedback(chunk, chunk_entries, failed),
+                )
+            except Exception as e:
+                print(f"LLM retry failed: {e}")
+                retry = []
+            for position, idx in enumerate(failed):
+                entry = retry[position] if position < len(retry) else None
+                chunk_entries[idx] = entry if not validate_entry(chunk[idx], entry) else None
+        entries.extend(chunk_entries)
     return entries
 
 

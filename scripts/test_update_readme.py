@@ -561,13 +561,10 @@ class TestRenderActivity(unittest.TestCase):
         )
         self.assertNotRegex(block, r"\b(?:\d+h|\d+d) ago\b|\byesterday\b")
 
-    def test_fallback_uses_description_and_titles(self):
+    def test_fallback_uses_signal_titles(self):
         block = u.render_activity([self.item()], [None])
-        self.assertIn(
-            "A turn-based artillery duel in the browser with destructible "
-            "terrain, dynamic wind, and teams of worms.",
-            block,
-        )
+        self.assertIn("\u2014 Replay online turns", block)
+        self.assertIn("Also: v4.4.0.", block)
         self.assertIn("[Replay online turns](https://x/pull/1)", block)
         self.assertNotIn("**Changes:**", block)
         self.assertNotIn("/commit/", block)
