@@ -37,26 +37,33 @@
 ## Recent Activity
 
 <!-- recent-activity:start -->
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — A turn-based browser artillery game with 2–4 teams, destructible pixel terrain, wind-aware ballistics and AI opponents…
-  [Biome subsurface and cave art](https://github.com/fworks-tech/wormage-demo/pull/422) · [Cut the unused vertical world to 2x](https://github.com/fworks-tech/wormage-demo/pull/418)
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Caves carved by explosions now glow like the tunnels around them
+  Light shafts spill from each trench mouth, and craters blown into the ground pick up the same interior light instead of going dark. Rock still blocks the glow, so tunnels read as spaces underground rather than flat cut-outs.
+  [Light shafts from trench mouths](https://github.com/fworks-tech/wormage-demo/pull/427) · [Cave light follows destruction and FX polish](https://github.com/fworks-tech/wormage-demo/pull/429)
 
-- [**agenthood**](https://github.com/fworks-tech/agenthood) — Open-source AI engineering team for the whole software lifecycle: 20 portable SKILL.md members, an autonomous…
-  [Declare @opencode/plugin as optional peer](https://github.com/fworks-tech/agenthood/pull/1191) · [v4.5.1](https://github.com/fworks-tech/agenthood/releases/tag/v4.5.1)
+- [**agenthood**](https://github.com/fworks-tech/agenthood) — Fresh installs stop failing when the optional plugin package is absent
+  The opencode plugin is now optional, so installing without it no longer errors, and the companion setup path is documented. Remote skill responses and MCP messages are also capped at one mebibyte so a runaway stream cannot grow in memory.
+  [Declare @opencode/plugin as optional peer](https://github.com/fworks-tech/agenthood/pull/1191) · [Bound remote and MCP input sizes](https://github.com/fworks-tech/agenthood/pull/1187)
 
-- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — A shared workspace where people and AI agents complete tasks together, with live progress and human input in one…
-  [Migrate legacy mixed-case tenant state](https://github.com/fworks-tech/atlaslink/pull/432) · [Isolate agent sessions to project workspaces](https://github.com/fworks-tech/atlaslink/pull/422)
+- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — Anonymous visitors can no longer act inside the shared workspace
+  A request arriving without a browser sign-in token used to be handed the shared service token, so an anonymous visitor could create projects, submit work, and read other tenants' data. Agent sessions are now confined to their own project space rather than the shared one.
+  [Require user auth at dashboard bff](https://github.com/fworks-tech/atlaslink/pull/418) · [Isolate agent sessions to project workspaces](https://github.com/fworks-tech/atlaslink/pull/422)
 
-- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Official Agenthood platform: documentation, Academy, release news, and a live browser Studio for chatting with 20 AI…
-  [Render inline @mentions as distinct pills](https://github.com/fworks-tech/agenthood-site/pull/382) · [Rate-limit the docs MCP route](https://github.com/fworks-tech/agenthood-site/pull/377)
+- [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Mentions in chat stand out as coloured pills instead of plain text
+  When an assistant addresses you or names another member, the mention reads as its own token, so it is clear who is being asked something. Pressing Stop now also marks running work as stopped, so a finished card no longer looks busy.
+  [Render inline @mentions as distinct pills](https://github.com/fworks-tech/agenthood-site/pull/382) · [Mark running tool calls as error on Stop](https://github.com/fworks-tech/agenthood-site/pull/374)
 
-- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Crypto intelligence dashboard with live price trends, watchlists, threshold alerts, RSS news, risk panels, a subscriber…
-  [Provide normalized top-10 ohlcv data](https://github.com/fworks-tech/chaintelescope/pull/230) · [Add scans and upload progress store](https://github.com/fworks-tech/chaintelescope/pull/215)
+- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Paper trading takes shape with real market prices and saved strategy runs
+  A practice-trading mode is being built: coin prices ranked from Kraken and CoinGecko now feed it, and an open change stores each strategy's runs, orders and balances per account. The replacement dashboard screens are being connected in the background.
+  [Provide normalized top-10 ohlcv data](https://github.com/fworks-tech/chaintelescope/pull/230) · [Add persistence for strategies runs and ledger](https://github.com/fworks-tech/chaintelescope/pull/231)
 
-- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — Portfolio demo for weather-aware truck routing: Django API and React/MapLibre frontend with deterministic weather/load…
+- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — The truck routing demo now runs with no server at all
+  Weather-aware route comparison loads as a static site: a sample plan and a simulated 48-hour forecast grid are served in the browser, so anyone can open the demo without waiting on a service. Local development still talks to the real one.
   [Add no-backend demo mode with MSW browser worker](https://github.com/fworks-tech/trucksafe/pull/28)
 
-- [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — Dead Hours is a narrative-driven, top-down zombie survival game for Android and iOS, built with Godot 4.3.
-  [Record core runtime architecture](https://github.com/fworks-tech/deadhours-demo/pull/35) · [Close inherited coderabbit findings](https://github.com/fworks-tech/deadhours-demo/pull/33)
+- [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — The project page now leads with the game itself: story, controls and art
+  The introduction is written around the player experience rather than tooling, and the WASD controls it describes are in place again. Loading a saved run is sturdier too, with past choices coming back intact.
+  [Present Dead Hours as a game-first project](https://github.com/fworks-tech/deadhours-demo/pull/31) · [Close inherited coderabbit findings](https://github.com/fworks-tech/deadhours-demo/pull/33)
 <!-- recent-activity:end -->
 
 ---
