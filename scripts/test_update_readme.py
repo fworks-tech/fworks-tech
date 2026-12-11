@@ -574,12 +574,15 @@ class TestActivityReuse(unittest.TestCase):
         self.assertEqual(set(blocks), {"trucksafe", "agenthood"})
         self.assertIn("Old headline", blocks["trucksafe"])
 
-    def test_signal_fingerprint_is_stable(self):
-        signals = [{"kind": "pr", "url": "u", "date": "d", "title": "t", "id": "S1", "weight": 2}]
-        self.assertEqual(
-            u.signal_fingerprint(signals),
-            [{"kind": "pr", "url": "u", "date": "d", "title": "t"}],
-        )
+    def test_signal_fingerprint_includes_generation_inputs(self):
+        item = self.item()
+        item["description"] = "Desc"
+        item["topics"] = ["ai"]
+        item["signals"][0]["context"] = "merged pull request #28 on 2026-12-10: Add demo mode - details"
+        fp = u.signal_fingerprint(item)
+        self.assertEqual(fp["description"], "Desc")
+        self.assertEqual(fp["topics"], ["ai"])
+        self.assertEqual(fp["signals"][0]["context"], item["signals"][0]["context"])
 
     def test_reuses_unchanged_repo_without_calling_llm(self):
         item = self.item()
@@ -591,7 +594,7 @@ class TestActivityReuse(unittest.TestCase):
         state = {
             "repos": {
                 "trucksafe": {
-                    "fingerprint": u.signal_fingerprint(item["signals"]),
+                    "fingerprint": u.signal_fingerprint(item),
                     "source": "llm",
                 }
             }
@@ -611,14 +614,8 @@ class TestActivityReuse(unittest.TestCase):
             "  Old body\n"
             "  [Add demo mode](https://x/pull/28)"
         )
-        state = {
-            "repos": {
-                "trucksafe": {
-                    "fingerprint": [{"kind": "pr", "url": "https://x/pull/28", "date": "2026-12-10T09:00:00Z", "title": "Add demo mode"}],
-                    "source": "llm",
-                }
-            }
-        }
+        old = self.item()
+        state = {"repos": {"trucksafe": {"fingerprint": u.signal_fingerprint(old), "source": "llm"}}}
         entry = {"headline": "New headline", "body": "New body.", "links": ["S1"]}
         with mock.patch.object(u, "write_entries", return_value=[entry]) as write:
             rows, new_state, generated = u.render_activity_updates(
@@ -637,14 +634,7 @@ class TestActivityReuse(unittest.TestCase):
             "  Old body\n"
             "  [Add demo mode](https://x/pull/28)"
         )
-        state = {
-            "repos": {
-                "trucksafe": {
-                    "fingerprint": u.signal_fingerprint(item["signals"]),
-                    "source": "fallback",
-                }
-            }
-        }
+        state = {"repos": {"trucksafe": {"fingerprint": u.signal_fingerprint(item), "source": "fallback"}}}
         entry = {"headline": "LLM headline", "body": "LLM body.", "links": ["S1"]}
         with mock.patch.dict(os.environ, {"OPENCODE_API_KEY": "k"}):
             with mock.patch.object(u, "write_entries", return_value=[entry]) as write:
@@ -653,6 +643,22 @@ class TestActivityReuse(unittest.TestCase):
                 )
         write.assert_called_once_with([item])
         self.assertIn("LLM headline", rows)
+        self.assertEqual(generated, ["trucksafe"])
+
+    def test_regenerates_when_description_changes(self):
+        item = self.item()
+        previous_block = (
+            "- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — Old headline\n"
+            "  Old body\n"
+            "  [Add demo mode](https://x/pull/28)"
+        )
+        old = self.item()
+        old["description"] = "Old description"
+        state = {"repos": {"trucksafe": {"fingerprint": u.signal_fingerprint(old), "source": "llm"}}}
+        entry = {"headline": "New headline", "body": "New body.", "links": ["S1"]}
+        with mock.patch.object(u, "write_entries", return_value=[entry]) as write:
+            _, _, generated = u.render_activity_updates([item], {"trucksafe": previous_block}, state)
+        write.assert_called_once_with([item])
         self.assertEqual(generated, ["trucksafe"])
 
 
@@ -818,7 +824,7 @@ class TestMain(unittest.TestCase):
 
     def run_main(
         self, content, new_rows, events=None, items=None, project_changes=None,
-        project_content=None,
+        project_content=None, new_state=None, previous_state=None,
     ):
         with tempfile.TemporaryDirectory() as d:
             readme = os.path.join(d, "README.md")
@@ -830,15 +836,19 @@ class TestMain(unittest.TestCase):
                 f.write("")
             items = items if items is not None else [{"repo": "agenthood", "signals": []}]
             project_changes = project_changes or []
+            if new_state is None:
+                new_state = {"repos": {}}
+            if previous_state is None:
+                previous_state = {"repos": {}}
             with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "tok"}, clear=False), \
                     mock.patch.object(u, "fetch_events", return_value=events), \
                     mock.patch.object(u, "build_items", return_value=items) as build, \
                     mock.patch.object(
                         u, "render_activity_updates",
-                        return_value=(new_rows, {"repos": {}}, [i["repo"] for i in items]),
+                        return_value=(new_rows, new_state, [i["repo"] for i in items]),
                     ), \
-                    mock.patch.object(u, "load_activity_state", return_value={"repos": {}}), \
-                    mock.patch.object(u, "save_activity_state"), \
+                    mock.patch.object(u, "load_activity_state", return_value=previous_state), \
+                    mock.patch.object(u, "save_activity_state") as save_state, \
                     mock.patch.object(
                         u,
                         "update_project_dates",
@@ -874,6 +884,20 @@ class TestMain(unittest.TestCase):
         set_output.assert_called_once_with(0)
         self.assertIn("Last updated: Sep 1, 2026", result)
         self.assertEqual(summary, "")
+
+    def test_state_only_change_publishes_state(self):
+        new_state = {"repos": {"agenthood": {"fingerprint": {"signals": []}, "source": "llm"}}}
+        previous_state = {"repos": {}}
+        result, summary, set_output, _ = self.run_main(
+            self.readme("- new entry\n"),
+            "- new entry\n",
+            events=[{}],
+            new_state=new_state,
+            previous_state=previous_state,
+        )
+        set_output.assert_called_once_with(1)
+        self.assertIn("Last updated: Sep 1, 2026", result)
+        self.assertIn("signal fingerprints only", summary)
 
     def test_date_only_change_writes_and_bumps_footer(self):
         content = self.readme("- new entry\n")
