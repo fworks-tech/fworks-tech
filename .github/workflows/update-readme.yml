@@ -49,7 +49,9 @@ jobs:
           base: main
           branch: chore/auto-update-readme
           delete-branch: true
-          add-paths: README.md
+          add-paths: |
+            README.md
+            scripts/recent_activity_state.json
           commit-message: |
             chore(readme): auto-update profile [skip ci]
 
