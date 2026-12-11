@@ -28,6 +28,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 README_PATH = os.path.join(REPO_ROOT, "README.md")
 SUMMARY_PATH = os.path.join(SCRIPT_DIR, "update_summary.txt")
+STATE_PATH = os.path.join(SCRIPT_DIR, "recent_activity_state.json")
 
 ACTIVITY_RE = re.compile(
     r"<!-- recent-activity:start -->\n"
@@ -492,21 +493,74 @@ def _links_line(item, entry):
     return " \u00B7 ".join(f"[{s['title']}]({s['url']})" for s in links)
 
 
+def render_entry(item, entry):
+    """Render one repo block from an LLM entry (or fallback)."""
+    entry = entry or fallback_entry(item)
+    block = f"- [**{item['repo']}**]({item['url']}) \u2014 {entry['headline']}"
+    if entry.get("body"):
+        block += f"\n  {entry['body']}"
+    links = _links_line(item, entry)
+    if links:
+        block += f"\n  {links}"
+    return block
+
+
 def render_activity(items, entries):
     """Render the section body from selected items and LLM entries."""
     entries = list(entries or [])
     entries.extend([None] * (len(items) - len(entries)))
-    blocks = []
-    for item, entry in zip(items, entries):
-        entry = entry or fallback_entry(item)
-        block = f"- [**{item['repo']}**]({item['url']}) \u2014 {entry['headline']}"
-        if entry.get("body"):
-            block += f"\n  {entry['body']}"
-        links = _links_line(item, entry)
-        if links:
-            block += f"\n  {links}"
-        blocks.append(block)
+    blocks = [render_entry(item, entry) for item, entry in zip(items, entries)]
     return "\n\n".join(blocks) + "\n" if blocks else ""
+
+
+def parse_activity_blocks(content):
+    """Map repo name to its rendered block from the current README."""
+    match = ACTIVITY_RE.search(content or "")
+    if not match:
+        return {}
+    body = match.group(1).strip()
+    if not body:
+        return {}
+    blocks = {}
+    for block in re.split(r"\n\n+", body):
+        m = re.match(r"- \[\*\*([^*]+)\*\*\]", block)
+        if m:
+            blocks[m.group(1)] = block.strip()
+    return blocks
+
+
+def signal_fingerprint(signals):
+    """Stable fingerprint of the news input for one repo."""
+    return [
+        {
+            "kind": s["kind"],
+            "url": s["url"],
+            "date": s["date"],
+            "title": s["title"],
+        }
+        for s in signals
+    ]
+
+
+def load_activity_state(path=STATE_PATH):
+    """Load persisted per-repo fingerprints; empty on missing/invalid state."""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and isinstance(data.get("repos"), dict):
+            return data
+    except FileNotFoundError:
+        return {"repos": {}}
+    except Exception as e:
+        print(f"Warning: could not read activity state: {e}")
+    return {"repos": {}}
+
+
+def save_activity_state(state, path=STATE_PATH):
+    """Persist per-repo fingerprints for the next run."""
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=2, ensure_ascii=False)
+        f.write("\n")
 
 
 def llm_completions(payload):
@@ -844,6 +898,57 @@ def set_output(value):
     print(f"changed={value}")
 
 
+def render_activity_updates(items, previous_blocks, previous_state):
+    """Render activity, reusing unchanged repo blocks to avoid LLM work."""
+    previous_repos = (previous_state or {}).get("repos", {})
+    reused = {}
+    to_generate = []
+    fingerprints = {}
+
+    for item in items:
+        fp = signal_fingerprint(item["signals"])
+        fingerprints[item["repo"]] = fp
+        prev = previous_repos.get(item["repo"], {})
+        prev_block = previous_blocks.get(item["repo"])
+        can_reuse = prev_block and prev.get("fingerprint") == fp
+        if can_reuse and prev.get("source") == "fallback" and os.environ.get("OPENCODE_API_KEY"):
+            can_reuse = False
+        if can_reuse:
+            reused[item["repo"]] = prev_block
+            print(f"Recent activity unchanged for {item['repo']} — reusing existing text.")
+        else:
+            to_generate.append(item)
+
+    generated = {}
+    if to_generate:
+        entries = write_entries(to_generate)
+        for item, entry in zip(to_generate, entries):
+            generated[item["repo"]] = {
+                "block": render_entry(item, entry),
+                "source": "fallback" if entry is None else "llm",
+            }
+
+    blocks = []
+    new_state_repos = {}
+    for item in items:
+        repo = item["repo"]
+        fp = fingerprints[repo]
+        if repo in reused:
+            blocks.append(reused[repo])
+            prev = previous_repos.get(repo, {})
+            new_state_repos[repo] = {
+                "fingerprint": fp,
+                "source": prev.get("source", "llm"),
+            }
+        else:
+            gen = generated[repo]
+            blocks.append(gen["block"])
+            new_state_repos[repo] = {"fingerprint": fp, "source": gen["source"]}
+
+    new_rows = "\n\n".join(blocks) + "\n" if blocks else ""
+    return new_rows, {"repos": new_state_repos}, [i["repo"] for i in to_generate]
+
+
 def main():
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
@@ -857,9 +962,6 @@ def main():
         raise RuntimeError("GitHub Events API unavailable")
     items = build_items(events, token)
 
-    entries = write_entries(items)
-    new_rows = render_activity(items, entries)
-
     with open(README_PATH, "r", encoding="utf-8") as f:
         content = f.read()
 
@@ -869,16 +971,24 @@ def main():
         set_output(0)
         return
 
+    previous_blocks = parse_activity_blocks(content)
+    previous_state = load_activity_state()
+    new_rows, new_state, generated_repos = render_activity_updates(
+        items, previous_blocks, previous_state
+    )
+
     old_activity = m.group(1).strip()
     activity_changed = bool(new_rows and old_activity != new_rows.strip())
     if not new_rows:
         print("No substantive activity — keeping the current section.")
+        new_state = previous_state
     elif not activity_changed:
         print("Activity unchanged — checking Featured Projects dates.")
 
     new_content, project_changes = update_project_dates(content, token)
     if not activity_changed and not project_changes:
         print("README unchanged — no update needed.")
+        save_activity_state(new_state)
         set_output(0)
         return
 
@@ -894,6 +1004,8 @@ def main():
     with open(README_PATH, "w", encoding="utf-8") as f:
         f.write(new_content)
 
+    save_activity_state(new_state)
+
     repos = [item["repo"] for item in items] if activity_changed else []
     body_lines = render_pr_body(
         repos, new_rows if activity_changed else "", today, project_changes
@@ -906,6 +1018,8 @@ def main():
         changes.append("activity: " + ", ".join(repos))
     if project_changes:
         changes.append("project dates: " + ", ".join(project_changes))
+    if generated_repos:
+        changes.append("llm generated: " + ", ".join(generated_repos))
     print("README updated. Changes: " + "; ".join(changes))
     set_output(1)
 

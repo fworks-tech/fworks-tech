@@ -537,6 +537,125 @@ class TestRenderActivity(unittest.TestCase):
         self.assertEqual(u.render_activity([], []), "")
 
 
+class TestActivityReuse(unittest.TestCase):
+    def item(self, repo="trucksafe", url="https://x/pull/28", date="2026-12-10T09:00:00Z"):
+        return {
+            "repo": repo,
+            "full": f"fworks-tech/{repo}",
+            "url": f"https://github.com/fworks-tech/{repo}",
+            "description": "Weather-aware truck route planner.",
+            "topics": [],
+            "signals": [
+                {
+                    "id": "S1",
+                    "kind": "pr",
+                    "title": "Add demo mode",
+                    "url": url,
+                    "date": date,
+                    "context": "c",
+                    "weight": 2,
+                }
+            ],
+            "latest": date,
+            "score": 2,
+        }
+
+    def test_parse_activity_blocks_maps_repo_to_block(self):
+        content = (
+            "<!-- recent-activity:start -->\n"
+            "- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — Old headline\n"
+            "  Old body\n"
+            "  [PR](https://x/pull/28)\n\n"
+            "- [**agenthood**](https://github.com/fworks-tech/agenthood) — Other\n"
+            "  Body\n"
+            "<!-- recent-activity:end -->"
+        )
+        blocks = u.parse_activity_blocks(content)
+        self.assertEqual(set(blocks), {"trucksafe", "agenthood"})
+        self.assertIn("Old headline", blocks["trucksafe"])
+
+    def test_signal_fingerprint_is_stable(self):
+        signals = [{"kind": "pr", "url": "u", "date": "d", "title": "t", "id": "S1", "weight": 2}]
+        self.assertEqual(
+            u.signal_fingerprint(signals),
+            [{"kind": "pr", "url": "u", "date": "d", "title": "t"}],
+        )
+
+    def test_reuses_unchanged_repo_without_calling_llm(self):
+        item = self.item()
+        previous_block = (
+            "- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — Old headline\n"
+            "  Old body\n"
+            "  [Add demo mode](https://x/pull/28)"
+        )
+        state = {
+            "repos": {
+                "trucksafe": {
+                    "fingerprint": u.signal_fingerprint(item["signals"]),
+                    "source": "llm",
+                }
+            }
+        }
+        with mock.patch.object(u, "write_entries", side_effect=AssertionError("llm called")):
+            rows, new_state, generated = u.render_activity_updates(
+                [item], {"trucksafe": previous_block}, state
+            )
+        self.assertIn("Old headline", rows)
+        self.assertEqual(generated, [])
+        self.assertEqual(new_state["repos"]["trucksafe"]["fingerprint"], state["repos"]["trucksafe"]["fingerprint"])
+
+    def test_regenerates_repo_when_signals_change(self):
+        item = self.item(url="https://x/pull/99")
+        previous_block = (
+            "- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — Old headline\n"
+            "  Old body\n"
+            "  [Add demo mode](https://x/pull/28)"
+        )
+        state = {
+            "repos": {
+                "trucksafe": {
+                    "fingerprint": [{"kind": "pr", "url": "https://x/pull/28", "date": "2026-12-10T09:00:00Z", "title": "Add demo mode"}],
+                    "source": "llm",
+                }
+            }
+        }
+        entry = {"headline": "New headline", "body": "New body.", "links": ["S1"]}
+        with mock.patch.object(u, "write_entries", return_value=[entry]) as write:
+            rows, new_state, generated = u.render_activity_updates(
+                [item], {"trucksafe": previous_block}, state
+            )
+        write.assert_called_once_with([item])
+        self.assertIn("New headline", rows)
+        self.assertNotIn("Old headline", rows)
+        self.assertEqual(generated, ["trucksafe"])
+        self.assertEqual(new_state["repos"]["trucksafe"]["source"], "llm")
+
+    def test_regenerates_fallback_when_api_key_becomes_available(self):
+        item = self.item()
+        previous_block = (
+            "- [**trucksafe**](https://github.com/fworks-tech/trucksafe) — Old headline\n"
+            "  Old body\n"
+            "  [Add demo mode](https://x/pull/28)"
+        )
+        state = {
+            "repos": {
+                "trucksafe": {
+                    "fingerprint": u.signal_fingerprint(item["signals"]),
+                    "source": "fallback",
+                }
+            }
+        }
+        entry = {"headline": "LLM headline", "body": "LLM body.", "links": ["S1"]}
+        with mock.patch.dict(os.environ, {"OPENCODE_API_KEY": "k"}):
+            with mock.patch.object(u, "write_entries", return_value=[entry]) as write:
+                rows, _, generated = u.render_activity_updates(
+                    [item], {"trucksafe": previous_block}, state
+                )
+        write.assert_called_once_with([item])
+        self.assertIn("LLM headline", rows)
+        self.assertEqual(generated, ["trucksafe"])
+
+
 class TestWriteEntries(unittest.TestCase):
     def item(self, repo="agenthood"):
         return {
@@ -704,19 +823,22 @@ class TestMain(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             readme = os.path.join(d, "README.md")
             summary = os.path.join(d, "update_summary.txt")
+            state_path = os.path.join(d, "recent_activity_state.json")
             with open(readme, "w", encoding="utf-8") as f:
                 f.write(content)
             with open(summary, "w", encoding="utf-8") as f:
                 f.write("")
-            items = items if items is not None else [{"repo": "agenthood"}]
+            items = items if items is not None else [{"repo": "agenthood", "signals": []}]
             project_changes = project_changes or []
             with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "tok"}, clear=False), \
                     mock.patch.object(u, "fetch_events", return_value=events), \
                     mock.patch.object(u, "build_items", return_value=items) as build, \
                     mock.patch.object(
-                        u, "write_entries", return_value=[None] * len(items)
+                        u, "render_activity_updates",
+                        return_value=(new_rows, {"repos": {}}, [i["repo"] for i in items]),
                     ), \
-                    mock.patch.object(u, "render_activity", return_value=new_rows), \
+                    mock.patch.object(u, "load_activity_state", return_value={"repos": {}}), \
+                    mock.patch.object(u, "save_activity_state"), \
                     mock.patch.object(
                         u,
                         "update_project_dates",
@@ -727,6 +849,7 @@ class TestMain(unittest.TestCase):
                     ), \
                     mock.patch.object(u, "README_PATH", readme), \
                     mock.patch.object(u, "SUMMARY_PATH", summary), \
+                    mock.patch.object(u, "STATE_PATH", state_path), \
                     mock.patch.object(u, "set_output") as set_output:
                 u.main()
             with open(readme, encoding="utf-8") as f:
