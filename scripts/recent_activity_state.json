@@ -1,0 +1,364 @@
+{
+  "repos": {
+    "chaintelescope": {
+      "fingerprint": {
+        "description": "Crypto market-intelligence app: live price trends, rights-gated news (SEC + Federal Register), watchlists and simulation-only paper trading in virtual USDT. Python/Streamlit reference app being ported to a Hapi.js + TypeScript API and React/Vite client (pnpm monorepo, AWS ECS/RDS).",
+        "topics": [
+          "crypto-alerts",
+          "cryptocurrency",
+          "dashboard",
+          "data-visualization",
+          "fastapi",
+          "fintech",
+          "hapi",
+          "market-analysis",
+          "monorepo",
+          "news-aggregation",
+          "pandas",
+          "paper-trading",
+          "plotly",
+          "python",
+          "react",
+          "risk-analysis",
+          "streamlit",
+          "typescript",
+          "vite",
+          "watchlist"
+        ],
+        "signals": [
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/240",
+            "date": "2026-12-12T08:10:41Z",
+            "title": "Add tp/sl, dca and grid strategy kinds to the replay engine",
+            "context": "open pull request #240 updated 2026-12-12: feat(paper): add tp/sl, dca and grid strategy kinds to the replay engine - ## What Adds three paper-trading capabilities on top of the existing deterministic replay engine: - **TP/SL on signal strategies** — optional takeProfitPct/stopLossPct; touch (high/low) decided at candle close, executed as market at next open, SL wins ties. - **DCA kind** — base order plus safety orders (resting limits below VWAP, size multipliers), take-profit aggregated on the lot VWAP, optional"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/238",
+            "date": "2026-12-11T22:23:57Z",
+            "title": "Route /api rewrites to the node alb instead of hasheyes",
+            "context": "merged pull request #238 on 2026-12-11: fix(web): route /api rewrites to the node alb instead of hasheyes - ## What One-line change in apps/web/vercel.json: the /api/:path* rewrite now targets https://api.chaintelescope.flabs.tech (Node ALB) instead of https://hasheyes.flabs.tech. ## Why Post-merge smoke testing of #237 found that GET /api/news through the web domain returns , while https://api.chaintelescope.flabs.tech/api/news serves the SEC/Federal Register items. The hasheyes deployment cannot reach"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/237",
+            "date": "2026-12-11T20:21:28Z",
+            "title": "Serve filtered feed, add federal register source, fix prod login routing",
+            "context": "merged pull request #237 on 2026-12-11: fix(news): serve filtered feed, add federal register source, fix prod login routing - ## What Follow-up to the #236 merge: fixes news serving end-to-end (watchlist fallback + second approved source, already deployed to AWS), makes login/paper work in production without a Vercel env var (same-origin rewrites to the Node ALB), lands the pending local web/infra hardening, and syncs README/architecture/port-inventory plus the GitHub About with the current state. ## Why - GET /api/news"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/236",
+            "date": "2026-12-10T22:07:32Z",
+            "title": "Build authenticated paper-trading dashboards and strategy builder",
+            "context": "merged pull request #236 on 2026-12-10: feat(web): build authenticated paper-trading dashboards and strategy builder - ## What Build the authenticated paper-trading UI (#227) on the existing React 19 / MUI / Redux Toolkit shell: - **Session**: /login (sign-in + create account) against the Node auth API. The access token lives in memory only; the HttpOnly refresh cookie re-mints it on boot (deduped so a StrictMode remount cannot rotate the cookie twice and revoke the family) and paper thunks retry exactly once afte"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/235",
+            "date": "2026-12-10T05:54:12Z",
+            "title": "Run restart-safe live paper simulations",
+            "context": "merged pull request #235 on 2026-12-10: feat(paper-trading): run restart-safe live paper simulations - ## What Add the restart-safe live paper runner (#219, ADR-0014): - PaperLiveRunner (apps/api/src/paper-trading/live.ts): in-process poller gated by PAPER_LIVE_ENABLED / PAPER_LIVE_POLL_INTERVAL_MS. Each tick claims a running live run with a DB lease (migration 0012: claim_owner / claim_expires_at — one conditional UPDATE serializes competing workers), fetches only newly closed candles since the ch"
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "wormage-demo": {
+      "fingerprint": {
+        "description": "A turn-based browser artillery game with 2–4 teams, destructible pixel terrain, wind-aware ballistics and AI opponents that simulate the same physics. Built with React 18, TypeScript and PixiJS.",
+        "topics": [
+          "ai",
+          "artillery",
+          "browser-game",
+          "destructible-terrain",
+          "game",
+          "game-development",
+          "hotseat",
+          "multiplayer",
+          "physics",
+          "pixijs",
+          "react",
+          "shooter",
+          "singleplayer",
+          "turn-based",
+          "typescript",
+          "worms"
+        ],
+        "signals": [
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/494",
+            "date": "2026-12-12T08:08:43Z",
+            "title": "Corridor sight, inward trenches and uniform cave shading (#491)",
+            "context": "open pull request #494 updated 2026-12-12: feat(subsoil): corridor sight, inward trenches and uniform cave shading (#491) - ## What Subsoil sight is enforced end to end (#491), with the final rendering/generation design after visual tuning: - **Player sight follows the corridor.** Underground, canActiveSee measures air-cell distance from the worm (bounded BFS capped at SIGHT.range), the same path a projectile travels around bends — never through rock. Straight-line LOS hid mobs just past a floor lip that arced shots ca"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/497",
+            "date": "2026-12-12T06:02:03Z",
+            "title": "Stop pre-push timeout flakes under parallel load",
+            "context": "merged pull request #497 on 2026-12-12: fix(tests): stop pre-push timeout flakes under parallel load - ## What Stops the pre-push test:quick timeout flakes (#496): raises Vitest testTimeout/hookTimeout from the 5s default to 20s in vitest.config.ts, and caps Vitest workers at 4 in the affected-test runner (scripts/test-runner.mjs), which feeds both the local pre-push hook and the CI unit args. ## Why Simulation-heavy unit tests (ai, caveSpawns, debugOverlay, engine reticle, menuCamera, sky) pass is"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/493",
+            "date": "2026-12-12T00:29:36Z",
+            "title": "Record the real-time action mode direction (#492)",
+            "context": "merged pull request #493 on 2026-12-12: docs(adr): record the real-time action mode direction (#492) - ## What Adds ADR 0013: real-time action mode alongside the turn-based duel. ## Why Product direction moved toward continuous action (Battlefield spirit) with hybrid artillery + direct-fire combat. The ADR captures the decision before code, per #492. ## How - Continuous play reuses the fixed 60 Hz deterministic loop (ADR 0005) and the engine-owns-truth invariant. - The action mode is additive and f"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/490",
+            "date": "2026-12-11T23:16:22Z",
+            "title": "Light caves from their entrances (#489)",
+            "context": "merged pull request #490 on 2026-12-11: feat(renderer): light caves from their entrances (#489) - ## What - Removes the faint aim-bound circle drawn around the active worm. - Replaces the fixed vertical trench-mouth light beam with entrance-driven cave lighting: Terrain.entranceDistances() floods connected cave air from the mouths and the cave ambience fades with that distance (brighter at the opening, following the ramp, filling the tunnels). - Adds a unit test for the distance field (seeds a"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/488",
+            "date": "2026-12-11T22:25:52Z",
+            "title": "Validate planned mob jumps against the exact arc and body (#487)",
+            "context": "merged pull request #488 on 2026-12-11: fix(engine): validate planned mob jumps against the exact arc and body (#487) - ## What Planned mob jumps are now validated against the exact discrete arc and the mob's body samples, end to end: - **Shared exact validator** (mobJumpArcClear in ai.ts): simulates the same 60 Hz Euler ticks and MOB.collisionStep substeps as scripted flight, checks head/center body samples (mobBodyClear), and lands with the executor's seat semantics (nearest real top under the feet, snap bounded"
+          },
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/469",
+            "date": "2026-12-10T17:49:08Z",
+            "title": "Add sample pool with synthesized fallback",
+            "context": "open pull request #469 updated 2026-12-10: feat(audio): add sample pool with synthesized fallback - ## What Adds an optional sample pool behind the synthesized sound kit: - SamplePool (src/game/samplePool.ts) loads and decodes .ogg variants listed in public/sounds/sounds.json (manifest only — no audio files ship yet), with per-category and global voice caps, manifest gain and pitch jitter. Every failure (missing manifest/file, bad decode) is silent. - SoundKit.playOrSynth (src/game/audio.ts) pla"
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "atlaslink": {
+      "fingerprint": {
+        "description": "A shared workspace where people and AI agents complete tasks together, with live progress and human input in one session. Built on Agenthood.",
+        "topics": [
+          "agent",
+          "agent-orchestration",
+          "agenthood",
+          "agentic-ai",
+          "agentic-workflow",
+          "agents",
+          "ai-agents",
+          "diagram",
+          "fastify",
+          "flowchart",
+          "human-in-the-loop",
+          "multi-agent-systems",
+          "orchestration",
+          "postgresql",
+          "realtime",
+          "sqlite",
+          "subgraph",
+          "typescript",
+          "websocket"
+        ],
+        "signals": [
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/atlaslink/pull/440",
+            "date": "2026-12-11T20:20:51Z",
+            "title": "Reconcile dispatch setup failures durably",
+            "context": "merged pull request #440 on 2026-12-11: fix(daemon): reconcile dispatch setup failures durably - ## What Dispatch/setup failures are now durable and reconciled terminally (#429): - New fsync journal (src/session/dispatchFailureJournal.ts, modeled on the tenant migration journal): one file per session under <dataDir>/dispatch-failures/, atomic temp+fsync+link publish, first record wins. - The session runner (extracted from listen() into src/daemon/sessionRunner.ts) journals seed-read failures"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/atlaslink/pull/439",
+            "date": "2026-12-10T22:17:03Z",
+            "title": "Prune docker cache when the ec2 disk is tight",
+            "context": "merged pull request #439 on 2026-12-10: ci(deploy): prune docker cache when the ec2 disk is tight - ## What deploy-aws.yml: before docker compose up -d --build, check root disk usage on the EC2 host; when above 70%, run docker builder prune -af and docker image prune -f. One file, +7 lines, no other behavior change. ## Why The stack deploys to a t4g.micro with a 20 GB volume and nothing ever pruned the build cache. On 2026-11-24 a deploy failed with no space left on device mid-build; the instanc"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/atlaslink/pull/438",
+            "date": "2026-12-10T17:46:38Z",
+            "title": "Publish host write batches recoverably",
+            "context": "merged pull request #438 on 2026-12-10: fix(workspace): publish host write batches recoverably - ## What applySessionWrite now publishes a host write batch all-or-nothing: - **Pre-flight** validates every target (symlink, reserved/escaping path, duplicate target, link-free parent chain) before anything touches disk, so a bad target anywhere in the batch fails the whole batch instead of leaving earlier files behind. - **Snapshot + staging**: existing targets are copied to .atlas-tmp-* backups"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/atlaslink/pull/435",
+            "date": "2026-12-09T02:48:56Z",
+            "title": "Refetch notifications immediately on identity switch",
+            "context": "merged pull request #435 on 2026-12-09: fix(dashboard): refetch notifications immediately on identity switch - ## What The notifications poll effect now depends on the signed-in identity, so a tenant switch triggers its own snapshot instead of leaving empty bells until the next 15s tick. Stale-snapshot guards are unchanged: late responses from the previous identity are still discarded. The test mock for getNotifications became identity-sensitive (tenant B resolves its own empty snapshot), plus a new test p"
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "agenthood": {
+      "fingerprint": {
+        "description": "Open-source AI engineering team for the whole software lifecycle: 20 portable SKILL.md members, an autonomous TypeScript CLI/runtime, MCP tools, and tamper-evident decision provenance, with a companion browser Studio and docs.",
+        "topics": [
+          "agent-framework",
+          "agent-skills",
+          "agenthood",
+          "agentic-ai",
+          "audit-trail",
+          "ci-cd",
+          "cli",
+          "developer-tools",
+          "git-hooks",
+          "markdown",
+          "mcp",
+          "multi-agent",
+          "npm",
+          "open-source",
+          "opencode",
+          "provenance",
+          "typescript"
+        ],
+        "signals": [
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/agenthood/pull/1190",
+            "date": "2026-12-07T22:37:17Z",
+            "title": "v4.5.2",
+            "context": "open pull request #1190 updated 2026-12-07: chore(release): v4.5.2 - ## 4.5.2(https://github.com/fworks-tech/agenthood/compare/v4.5.1...v4.5.2) (2026-12-07) ### Bug Fixes - **Npm:** declare @opencode/plugin as optional peer (#1191)"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/agenthood/pull/1191",
+            "date": "2026-12-07T22:10:23Z",
+            "title": "Declare @opencode/plugin as optional peer",
+            "context": "merged pull request #1191 on 2026-12-07: fix(npm): declare @opencode/plugin as optional peer - Closes #1175 What changed: - Declares @opencode/plugin as optional peer dependency - Documents companion install for the opencode plugin path - Adds regression test for the peer declaration Why: - dist/opencode-plugin.js imports @opencode/plugin at runtime but it was dev-only, causing ERR_MODULE_NOT_FOUND on plain installs. Moving to dependencies would ship the vulnerable cross-spawn tree to prod,"
+          },
+          {
+            "kind": "release",
+            "url": "https://github.com/fworks-tech/agenthood/releases/tag/v4.5.1",
+            "date": "2026-12-04T22:44:47Z",
+            "title": "v4.5.1",
+            "context": "release v4.5.1 published 2026-12-04: v4.5.1"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/agenthood/pull/1187",
+            "date": "2026-12-04T19:38:37Z",
+            "title": "Bound remote and MCP input sizes",
+            "context": "merged pull request #1187 on 2026-12-04: fix(input): bound remote and MCP input sizes - ## What changed The runtime enforces the 1 MiB limit while streaming remote skill responses, rejects oversized MCP stdio messages, and reports the package version in MCP metadata. ## Why A remote response without a trustworthy Content-Length or an unterminated MCP message could grow in memory without bound. The MCP server also reported a stale version. ## How to test 1. Run npm test -- tests/unit/"
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "trucksafe": {
+      "fingerprint": {
+        "description": "Portfolio demo for weather-aware truck routing: Django API and React/MapLibre frontend with deterministic weather/load risk rules, three-route comparison, checkpoint ETAs, and a 0–48h forecast heatmap. Demo weather is simulated.",
+        "topics": [
+          "django",
+          "maplibre",
+          "openmeteo",
+          "osrm",
+          "portfolio",
+          "python",
+          "react",
+          "risk-analysis",
+          "route-planning",
+          "truck-routing",
+          "typescript",
+          "weather"
+        ],
+        "signals": [
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/trucksafe/pull/28",
+            "date": "2026-12-04T23:38:29Z",
+            "title": "Add no-backend demo mode with MSW browser worker",
+            "context": "merged pull request #28 on 2026-12-04: feat(web): add no-backend demo mode with MSW browser worker - ## What Production becomes a static Vercel bundle with zero AWS resources. When VITE_DEMO_MODE=true, the app serves the route-plan and weather-grid contract from an MSW browser worker instead of Django: fixed mockSuccess plan plus a deterministic offset-varying weather grid, lazy-loaded so the normal bundle is untouched. Local dev, unit tests, and Playwright e2e keep targeting the real backend unc"
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "agenthood-site": {
+      "fingerprint": {
+        "description": "Official Agenthood platform: documentation, Academy, release news, and a live browser Studio for chatting with 20 AI members and running multi-agent workspaces. Built with Next.js, TypeScript, Mantine, and Tailwind.",
+        "topics": [
+          "academy",
+          "agenthood",
+          "agentic-ai",
+          "ai-agents",
+          "documentation",
+          "mantine",
+          "multi-agent",
+          "nextjs",
+          "playwright",
+          "react",
+          "sentry",
+          "studio",
+          "tailwindcss",
+          "typescript",
+          "vercel",
+          "vitest"
+        ],
+        "signals": [
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/agenthood-site/pull/382",
+            "date": "2026-12-01T02:56:49Z",
+            "title": "Render inline @mentions as distinct pills",
+            "context": "merged pull request #382 on 2026-12-01: feat(studio): render inline @mentions as distinct pills - ## What Renders inline chat mentions as distinct pills instead of plain text. New shared MentionPill in studio/_lib/mention-render.tsx (amber for @user, indigo for @agents) wired into MessageBubble (playground), WorkspaceTurnCard and the command bubble (workspaces), including plain user bubbles. ## Why Assistant turns address the user with @user per the system prompt (HITL question convention), an"
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "deadhours-demo": {
+      "fingerprint": {
+        "description": "Dead Hours is a narrative-driven, top-down zombie survival game for Android and iOS, built with Godot 4.3. Three chapters, consequential choices, brutal one-hit combat, and seven endings.",
+        "topics": [
+          "action-game",
+          "android",
+          "branching-story",
+          "game",
+          "gdscript",
+          "godot",
+          "godot-4",
+          "indie-game",
+          "ios",
+          "mobile-game",
+          "narrative-game",
+          "single-player",
+          "survival-horror",
+          "top-down",
+          "zombie"
+        ],
+        "signals": [
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/deadhours-demo/pull/35",
+            "date": "2026-11-29T04:46:09Z",
+            "title": "Record core runtime architecture",
+            "context": "merged pull request #35 on 2026-11-29: docs(adr): record core runtime architecture - ## What Adds ADR-002, ADR-003 and ADR-004 for the existing autoload initialization order, SceneManager transition queueing and StoryManager checkpoint indexing. The release-readiness specification now links to all three records. This is a documentation-only change. ## Why These runtime contracts were previously enforced only by implementation details. Recording the decisions makes future startup,"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/deadhours-demo/pull/33",
+            "date": "2026-11-28T22:47:33Z",
+            "title": "Close inherited coderabbit findings",
+            "context": "merged pull request #33 on 2026-11-28: fix(review): close inherited coderabbit findings - ## What Closes the remaining valid CodeRabbit findings inherited from merged PRs #20 and #25-#29. The change hardens save loading, choice recovery, story validation and path analysis, CI story/locale gates, test isolation, and validation documentation, with regression coverage for every remaining finding. Audit coverage: all 47 inline review roots and all 11 PR #29 outside-diff findings were triag"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/deadhours-demo/pull/31",
+            "date": "2026-11-28T19:09:52Z",
+            "title": "Present Dead Hours as a game-first project",
+            "context": "merged pull request #31 on 2026-11-28: docs: present Dead Hours as a game-first project - ## What Rewrites the README around the player experience, adds a dedicated game overview, and refreshes the top-down, device-QA, and asset-license docs to match the current story, controls, art pipeline, and Godot version. Restores the documented WASD controls with regression coverage, reconciles texture provenance with the shipped REEBOO assets, and corrects stale comments in the FX, texture, and"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/deadhours-demo/pull/28",
+            "date": "2026-11-28T17:43:55Z",
+            "title": "Strengthen release validation and iOS export",
+            "context": "merged pull request #28 on 2026-11-28: ci: strengthen release validation and iOS export - ## What Adds a headless top-down combat smoke gate to CI and aligns release documentation and export presets with the supported Godot 4.3 iOS signing workflow. ## Why CI previously proved only static checks, not basic combat flow. The export guide also described an unsupported ZIP-to-IPA path and obsolete iOS preset keys, and the release workflow did not create the IPA output directory. ## How to"
+          }
+        ]
+      },
+      "source": "llm"
+    }
+  }
+}
