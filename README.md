@@ -37,21 +37,25 @@
 ## Recent Activity
 
 <!-- recent-activity:start -->
-- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Paper trading gets a signed-in dashboard and more strategy choices
-  You can sign in, build a paper-trading strategy, and follow your positions in one place. Take-profit, stop-loss, DCA, and grid choices are being added to the replay engine.
+- [**agenthood**](https://github.com/fworks-tech/agenthood) — Plain installs no longer crash, and oversized inputs are capped
+  The companion plugin is now optional, so installing the tool without it no longer fails at startup. Remote skill responses and MCP messages are capped at 1 MiB, so an oversized or unterminated response cannot grow memory without bound.
+  [Declare @opencode/plugin as optional peer](https://github.com/fworks-tech/agenthood/pull/1191) · [Bound remote and MCP input sizes](https://github.com/fworks-tech/agenthood/pull/1187)
+
+- [**flabs.tech**](https://github.com/fworks-tech/flabs.tech) — The blog is dropping its two newest OpenCode articles
+  A pending change removes both OpenCode articles from the site, so the top of the blog archive will fall back to older posts. The removal covers those two entries.
+  [Remove latest two opencode blog posts](https://github.com/fworks-tech/flabs.tech/pull/335)
+
+- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Paper trading gets a browser dashboard and a strategy builder
+  You can now sign in, build a paper strategy, and track it in a dedicated dashboard. Take-profit, stop-loss, recurring-buy and grid strategy types are in progress for testing against past market moves.
   [Build authenticated paper-trading dashboards and strategy builder](https://github.com/fworks-tech/chaintelescope/pull/236) · [Add tp/sl, dca and grid strategy kinds to the replay engine](https://github.com/fworks-tech/chaintelescope/pull/240)
 
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Caves are now lit from their entrances, and underground sight follows tunnels
-  The faint circle around the active worm is gone, replaced by cave light that brightens near openings and fades into the tunnels. Underground visibility is being tuned so you can see around bends rather than through rock.
-  [Light caves from their entrances (#489)](https://github.com/fworks-tech/wormage-demo/pull/490) · [Corridor sight, inward trenches and uniform cave shading (#491)](https://github.com/fworks-tech/wormage-demo/pull/494)
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Arenas now grow floating shelves in two layers
+  Each map places six to eight floating shelves across a lower and an upper band, so the layout changes with the seed instead of repeating two fixed ledges. An optional pool of recorded sound samples is in progress, with synthesized sound as the fallback.
+  [Seed-generated floating shelves in two layers](https://github.com/fworks-tech/wormage-demo/pull/505) · [Add sample pool with synthesized fallback](https://github.com/fworks-tech/wormage-demo/pull/469)
 
 - [**atlaslink**](https://github.com/fworks-tech/atlaslink) — Switching accounts now refreshes notifications right away
   The notification bell updates as soon as you switch identity instead of waiting for a later refresh. Changes to a workspace now go through as one safe set, so a bad change stops the whole set instead of leaving a partial result.
   [Refetch notifications immediately on identity switch](https://github.com/fworks-tech/atlaslink/pull/435) · [Publish host write batches recoverably](https://github.com/fworks-tech/atlaslink/pull/438)
-
-- [**agenthood**](https://github.com/fworks-tech/agenthood) — The opencode plugin no longer breaks plain installs, and MCP inputs are capped
-  Installing the package without the companion plugin now works instead of failing on a plain install. Remote skill responses and MCP messages are also limited to 1 MiB so oversized input cannot grow memory without bound.
-  [Declare @opencode/plugin as optional peer](https://github.com/fworks-tech/agenthood/pull/1191) · [Bound remote and MCP input sizes](https://github.com/fworks-tech/agenthood/pull/1187)
 
 - [**trucksafe**](https://github.com/fworks-tech/trucksafe) — The truck routing demo can now run with no server
   A visitor can open the route comparison, checkpoint times, and forecast map with simulated weather and a fixed sample route, all running in the browser. The extra demo layer loads only in that mode, so the regular app stays the same.
@@ -60,10 +64,6 @@
 - [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — Chat mentions in the Studio now show as colored pills
   An @mention of a person or an agent now gets its own color in playground messages and workspace conversations. It makes long multi-agent exchanges easier to scan.
   [Render inline @mentions as distinct pills](https://github.com/fworks-tech/agenthood-site/pull/382)
-
-- [**deadhours-demo**](https://github.com/fworks-tech/deadhours-demo) — Saved progress and story choices are sturdier after a review cleanup
-  A cleanup of inherited review findings hardens save loading, choice recovery, and story checks, adding a check for each fix. The project page now centers the player experience and the documented controls.
-  [Close inherited coderabbit findings](https://github.com/fworks-tech/deadhours-demo/pull/33) · [Present Dead Hours as a game-first project](https://github.com/fworks-tech/deadhours-demo/pull/31)
 <!-- recent-activity:end -->
 
 ---
@@ -203,4 +203,4 @@
 
 ---
 
-*Last updated: Dec 12, 2026
+*Last updated: Dec 14, 2026
