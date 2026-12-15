@@ -1,98 +1,5 @@
 {
   "repos": {
-    "agenthood": {
-      "fingerprint": {
-        "description": "Open-source AI engineering team for the whole software lifecycle: 20 portable SKILL.md members, an autonomous TypeScript CLI/runtime, MCP tools, and tamper-evident decision provenance, with a companion browser Studio and docs.",
-        "topics": [
-          "agent-framework",
-          "agent-skills",
-          "agenthood",
-          "agentic-ai",
-          "audit-trail",
-          "ci-cd",
-          "cli",
-          "developer-tools",
-          "git-hooks",
-          "markdown",
-          "mcp",
-          "multi-agent",
-          "npm",
-          "open-source",
-          "opencode",
-          "provenance",
-          "typescript"
-        ],
-        "signals": [
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1199",
-            "date": "2026-12-14T06:27:42Z",
-            "title": "Sync OpenCode model catalog",
-            "context": "open pull request #1199 updated 2026-12-14: chore(llm): sync OpenCode model catalog - Automated refresh of src/llm/providers/opencode-catalog.json from https://opencode.ai/zen/v1/models and https://opencode.ai/zen/go/v1/models. Prices, protocols and context windows follow the live catalog. Refs #1098, the tracking issue for this refresh."
-          },
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1190",
-            "date": "2026-12-07T22:37:17Z",
-            "title": "v4.5.2",
-            "context": "open pull request #1190 updated 2026-12-07: chore(release): v4.5.2 - ## 4.5.2(https://github.com/fworks-tech/agenthood/compare/v4.5.1...v4.5.2) (2026-12-07) ### Bug Fixes - **Npm:** declare @opencode/plugin as optional peer (#1191)"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1191",
-            "date": "2026-12-07T22:10:23Z",
-            "title": "Declare @opencode/plugin as optional peer",
-            "context": "merged pull request #1191 on 2026-12-07: fix(npm): declare @opencode/plugin as optional peer - Closes #1175 What changed: - Declares @opencode/plugin as optional peer dependency - Documents companion install for the opencode plugin path - Adds regression test for the peer declaration Why: - dist/opencode-plugin.js imports @opencode/plugin at runtime but it was dev-only, causing ERR_MODULE_NOT_FOUND on plain installs. Moving to dependencies would ship the vulnerable cross-spawn tree to prod,"
-          },
-          {
-            "kind": "release",
-            "url": "https://github.com/fworks-tech/agenthood/releases/tag/v4.5.1",
-            "date": "2026-12-04T22:44:47Z",
-            "title": "v4.5.1",
-            "context": "release v4.5.1 published 2026-12-04: v4.5.1"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1187",
-            "date": "2026-12-04T19:38:37Z",
-            "title": "Bound remote and MCP input sizes",
-            "context": "merged pull request #1187 on 2026-12-04: fix(input): bound remote and MCP input sizes - ## What changed The runtime enforces the 1 MiB limit while streaming remote skill responses, rejects oversized MCP stdio messages, and reports the package version in MCP metadata. ## Why A remote response without a trustworthy Content-Length or an unterminated MCP message could grow in memory without bound. The MCP server also reported a stale version. ## How to test 1. Run npm test -- tests/unit/"
-          }
-        ]
-      },
-      "source": "llm"
-    },
-    "flabs.tech": {
-      "fingerprint": {
-        "description": "Personal portfolio and engineering playground by Fábio Borges, a full-stack and AI engineer in Brazil. Built with Next.js 16, Mantine, MDX, an AI assistant, and a browser quiz, with Vitest, Playwright, Storybook, and Lighthouse CI.",
-        "topics": [
-          "accessibility",
-          "ai-assistant",
-          "full-stack",
-          "lighthouse-ci",
-          "mantine",
-          "mdx",
-          "nextjs",
-          "playwright",
-          "portfolio",
-          "react",
-          "storybook",
-          "typescript",
-          "vercel",
-          "vitest"
-        ],
-        "signals": [
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/flabs.tech/pull/335",
-            "date": "2026-12-14T03:14:13Z",
-            "title": "Remove latest two opencode blog posts",
-            "context": "open pull request #335 updated 2026-12-14: chore(blog): remove latest two opencode blog posts - ## What Deletes the two most recent OpenCode blog posts by publishedAt: - src/content/blog/mimo-v2.5-removed-from-opencode-go.mdx (2026-09-17) - src/content/blog/opencode-go-session-header-required.mdx (2026-09-07) ## Why Requested removal of the latest two OpenCode-related posts from the site. ## How to test 1. Run grep -r \"mimo-v2.5-removed-from-opencode-go\\|opencode-go-session-header-required\""
-          }
-        ]
-      },
-      "source": "llm"
-    },
     "chaintelescope": {
       "fingerprint": {
         "description": "Crypto market-intelligence app: live price trends, rights-gated news (SEC + Federal Register), watchlists and simulation-only paper trading in virtual USDT. Python/Streamlit reference app being ported to a Hapi.js + TypeScript API and React/Vite client (pnpm monorepo, AWS ECS/RDS).",
@@ -121,10 +28,31 @@
         "signals": [
           {
             "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/245",
+            "date": "2026-12-15T08:11:28Z",
+            "title": "Add single-instance ec2 demo stack and ssm deploy workflow",
+            "context": "open pull request #245 updated 2026-12-15: feat(infra): add single-instance ec2 demo stack and ssm deploy workflow - ## What Adds an additive EC2 demo deployment path: infra/lib/ec2-demo.ts (t4g.micro, Elastic IP, SSM instance role with ECR pull + Secrets Manager read, Caddy HTTPS on the existing RDS), an OIDC deploy role scoped to ECR push + SSMSendCommand, and .github/workflows/deploy-ec2.yml which publishes the image and applies it on the instance through SSM (infra/ec2/deploy.sh: pull, materialize .env, run"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/243",
+            "date": "2026-12-15T02:40:02Z",
+            "title": "Drop invalid describe-services include and document live oidc trust",
+            "context": "merged pull request #243 on 2026-12-15: ci: drop invalid describe-services include and document live oidc trust - ## What Fixes the deploy workflow's wait step (the --include flag only accepts TAGS; deployments are returned by default) and documents the live OIDC trust/policy shape actually provisioned (both sub claim formats, full ECR push action set). ## Why The first real dispatch from main pushed the image and started the ECS deployment, then failed in the wait step with an invalid-parameter error before"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/241",
+            "date": "2026-12-15T02:21:46Z",
+            "title": "Add manual github actions deploy for the ecs api",
+            "context": "merged pull request #241 on 2026-12-15: ci: add manual github actions deploy for the ecs api - ## What Adds .github/workflows/deploy-api.yml, a manually dispatched workflow that deploys the Node API to ECS: assumes an AWS role via GitHub OIDC, builds and pushes the image to ECR (:<sha> + :latest), force-redeploys the ECS service, waits for stability, and smokes GET /healthz. Also documents the one-time OIDC/role setup in infra/README.md. ## Why The API only reached ECS through manual local"
+          },
+          {
+            "kind": "pr",
             "url": "https://github.com/fworks-tech/chaintelescope/pull/240",
-            "date": "2026-12-13T08:14:45Z",
+            "date": "2026-12-14T21:42:55Z",
             "title": "Add tp/sl, dca and grid strategy kinds to the replay engine",
-            "context": "open pull request #240 updated 2026-12-13: feat(paper): add tp/sl, dca and grid strategy kinds to the replay engine - ## What Adds three paper-trading capabilities on top of the existing deterministic replay engine: - **TP/SL on signal strategies** — optional takeProfitPct/stopLossPct; touch (high/low) decided at candle close, executed as market at next open, SL wins ties. - **DCA kind** — base order plus safety orders (resting limits below VWAP, size multipliers), take-profit aggregated on the lot VWAP, optional"
+            "context": "merged pull request #240 on 2026-12-14: feat(paper): add tp/sl, dca and grid strategy kinds to the replay engine - ## What Adds three paper-trading capabilities on top of the existing deterministic replay engine: - **TP/SL on signal strategies** — optional takeProfitPct/stopLossPct; touch (high/low) decided at candle close, executed as market at next open, SL wins ties. - **DCA kind** — base order plus safety orders (resting limits below VWAP, size multipliers), take-profit aggregated on the lot VWAP, optional"
           },
           {
             "kind": "pr",
@@ -132,88 +60,6 @@
             "date": "2026-12-11T22:23:57Z",
             "title": "Route /api rewrites to the node alb instead of hasheyes",
             "context": "merged pull request #238 on 2026-12-11: fix(web): route /api rewrites to the node alb instead of hasheyes - ## What One-line change in apps/web/vercel.json: the /api/:path* rewrite now targets https://api.chaintelescope.flabs.tech (Node ALB) instead of https://hasheyes.flabs.tech. ## Why Post-merge smoke testing of #237 found that GET /api/news through the web domain returns , while https://api.chaintelescope.flabs.tech/api/news serves the SEC/Federal Register items. The hasheyes deployment cannot reach"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/237",
-            "date": "2026-12-11T20:21:28Z",
-            "title": "Serve filtered feed, add federal register source, fix prod login routing",
-            "context": "merged pull request #237 on 2026-12-11: fix(news): serve filtered feed, add federal register source, fix prod login routing - ## What Follow-up to the #236 merge: fixes news serving end-to-end (watchlist fallback + second approved source, already deployed to AWS), makes login/paper work in production without a Vercel env var (same-origin rewrites to the Node ALB), lands the pending local web/infra hardening, and syncs README/architecture/port-inventory plus the GitHub About with the current state. ## Why - GET /api/news"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/236",
-            "date": "2026-12-10T22:07:32Z",
-            "title": "Build authenticated paper-trading dashboards and strategy builder",
-            "context": "merged pull request #236 on 2026-12-10: feat(web): build authenticated paper-trading dashboards and strategy builder - ## What Build the authenticated paper-trading UI (#227) on the existing React 19 / MUI / Redux Toolkit shell: - **Session**: /login (sign-in + create account) against the Node auth API. The access token lives in memory only; the HttpOnly refresh cookie re-mints it on boot (deduped so a StrictMode remount cannot rotate the cookie twice and revoke the family) and paper thunks retry exactly once afte"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/235",
-            "date": "2026-12-10T05:54:12Z",
-            "title": "Run restart-safe live paper simulations",
-            "context": "merged pull request #235 on 2026-12-10: feat(paper-trading): run restart-safe live paper simulations - ## What Add the restart-safe live paper runner (#219, ADR-0014): - PaperLiveRunner (apps/api/src/paper-trading/live.ts): in-process poller gated by PAPER_LIVE_ENABLED / PAPER_LIVE_POLL_INTERVAL_MS. Each tick claims a running live run with a DB lease (migration 0012: claim_owner / claim_expires_at — one conditional UPDATE serializes competing workers), fetches only newly closed candles since the ch"
-          }
-        ]
-      },
-      "source": "llm"
-    },
-    "wormage-demo": {
-      "fingerprint": {
-        "description": "A turn-based browser artillery game with 2–4 teams, destructible pixel terrain, wind-aware ballistics and AI opponents that simulate the same physics. Built with React 18, TypeScript and PixiJS.",
-        "topics": [
-          "ai",
-          "artillery",
-          "browser-game",
-          "destructible-terrain",
-          "game",
-          "game-development",
-          "hotseat",
-          "multiplayer",
-          "physics",
-          "pixijs",
-          "react",
-          "shooter",
-          "singleplayer",
-          "turn-based",
-          "typescript",
-          "worms"
-        ],
-        "signals": [
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/505",
-            "date": "2026-12-12T23:25:26Z",
-            "title": "Seed-generated floating shelves in two layers",
-            "context": "merged pull request #505 on 2026-12-12: feat(terrain): seed-generated floating shelves in two layers - ## What - **Seed-generated shelves (6–8 per map)** replace the two fixed shelves. A separate RNG stream (seed ^ 0x5e1f) places them in per-layer slots, so count, spacing and positions are deterministic per seed without shifting noise/cosmetic draws. - **Two layers:** a lower band near the old heights (centre y≈298–346) and an upper layer ~110–150 px above it (centre y≈172–206, tops ≥124). The uppe"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/504",
-            "date": "2026-12-12T23:24:28Z",
-            "title": "Remove mob-follow camera paths",
-            "context": "merged pull request #504 on 2026-12-12: feat(camera): remove mob-follow camera paths - ## What Removes both mob camera targets from ArenaRenderer.render (src/game/renderer.ts): the continuous 30% nudge toward the nearest mob within 900 px, and the 1.4 s full-follow pinned to the nearest mob at every turn start (plus the mobFocusTimer/lastPhase state). The camera now targets only projectiles in flight, else the active worm, with the existing dead-zone/lerp/clamp untouched. ## Why Sin"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/498",
-            "date": "2026-12-12T17:15:42Z",
-            "title": "Truth pass on milestone status after M4b ship",
-            "context": "merged pull request #498 on 2026-12-12: docs: truth pass on milestone status after M4b ship - ## What Documentation truth pass after the #494/#497 merges: AGENTS.md and docs/ROADMAP.md now reflect the actual milestone state (M0–M4b and M7 shipped/closed; M5 remainder #163–#167; M6 remainder #171–#173 + #291), record the #495 mob-junction bug, and note #492 as spec/ADR only. ## Why Both documents described M4b online matches as remaining even though #155–#161 shipped and the milestone had 0"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/500",
-            "date": "2026-12-12T17:12:20Z",
-            "title": "Tolerate in-flight navigation in data smoke test",
-            "context": "merged pull request #500 on 2026-12-12: fix(tests): tolerate in-flight navigation in data smoke test - ## What savedScore in tests/data.spec.ts now catches the navigation-destroyed-context error from page.evaluate and returns undefined, so expect.poll keeps trying instead of failing. ## Why Follow-up to the flaky mobile failure on PR #498 (run 48952103384): after clicking main-menu, toHaveURL(/\\/project$/) can pass while the SPA navigation is still in flight on mobile, and the evaluate dies with 'E"
-          },
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/469",
-            "date": "2026-12-12T08:25:11Z",
-            "title": "Add sample pool with synthesized fallback",
-            "context": "open pull request #469 updated 2026-12-12: feat(audio): add sample pool with synthesized fallback - ## What Adds an optional sample pool behind the synthesized sound kit: - SamplePool (src/game/samplePool.ts) loads and decodes .ogg variants listed in public/sounds/sounds.json (manifest only — no audio files ship yet), with per-category and global voice caps, manifest gain and pitch jitter. Every failure (missing manifest/file, bad decode) is silent. - SoundKit.playOrSynth (src/game/audio.ts) pla"
           }
         ]
       },
@@ -244,6 +90,13 @@
           "websocket"
         ],
         "signals": [
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/atlaslink/pull/444",
+            "date": "2026-12-15T08:10:08Z",
+            "title": "Refine room, projects, workspace and flow experience",
+            "context": "open pull request #444 updated 2026-12-15: feat(atlas): refine room, projects, workspace and flow experience - ## Summary - unify the Atlaslink design system across the prioritized Atlas surfaces - refine /atlas room, chat flow, mobile layout and first-run tour - add project sheet navigation with sessions and workspace tabs - improve workspace empty states and shared canvas presentation - make the flow diagram frame its measured graph reliably - default new sessions to the inbox project - fix CodeRabbit re"
+          },
           {
             "kind": "pr",
             "url": "https://github.com/fworks-tech/atlaslink/pull/440",
@@ -276,30 +129,69 @@
       },
       "source": "llm"
     },
-    "trucksafe": {
+    "wormage-demo": {
       "fingerprint": {
-        "description": "Portfolio demo for weather-aware truck routing: Django API and React/MapLibre frontend with deterministic weather/load risk rules, three-route comparison, checkpoint ETAs, and a 0–48h forecast heatmap. Demo weather is simulated.",
+        "description": "A turn-based browser artillery game with 2–4 teams, destructible pixel terrain, wind-aware ballistics and AI opponents that simulate the same physics. Built with React 18, TypeScript and PixiJS.",
         "topics": [
-          "django",
-          "maplibre",
-          "openmeteo",
-          "osrm",
-          "portfolio",
-          "python",
+          "ai",
+          "artillery",
+          "browser-game",
+          "destructible-terrain",
+          "game",
+          "game-development",
+          "hotseat",
+          "multiplayer",
+          "physics",
+          "pixijs",
           "react",
-          "risk-analysis",
-          "route-planning",
-          "truck-routing",
+          "shooter",
+          "singleplayer",
+          "turn-based",
           "typescript",
-          "weather"
+          "worms"
         ],
         "signals": [
           {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/518",
+            "date": "2026-12-15T08:03:30Z",
+            "title": "Repair subsoil mob connectivity and harden the floor-graph executor",
+            "context": "open pull request #518 updated 2026-12-15: fix(game): repair subsoil mob connectivity and harden the floor-graph executor - ## What Generation connectivity repair for subsoil mobs (#495 continuation), plus planner/executor hardening in the floor graph: - connectMobFloors (terrain): after tunnels and pockets, floods the exact mob floor graph from the centre and far-east surface theatres and makes a bounded repair pass of diagonal connector ramps (bin-spread, mirror-Z, up to 32; crust-breaching landings recorded as entra"
+          },
+          {
             "kind": "pr",
-            "url": "https://github.com/fworks-tech/trucksafe/pull/28",
-            "date": "2026-12-04T23:38:29Z",
-            "title": "Add no-backend demo mode with MSW browser worker",
-            "context": "merged pull request #28 on 2026-12-04: feat(web): add no-backend demo mode with MSW browser worker - ## What Production becomes a static Vercel bundle with zero AWS resources. When VITE_DEMO_MODE=true, the app serves the route-plan and weather-grid contract from an MSW browser worker instead of Django: fixed mockSuccess plan plus a deterministic offset-varying weather grid, lazy-loaded so the normal bundle is untouched. Local dev, unit tests, and Playwright e2e keep targeting the real backend unc"
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/516",
+            "date": "2026-12-15T00:34:28Z",
+            "title": "Continuous loop slice — cooldown fire, grenade cook, mob NPC orders",
+            "context": "merged pull request #516 on 2026-12-15: feat(action): continuous loop slice — cooldown fire, grenade cook, mob NPC orders - ## What First playable slice of real-time action mode (#492), behind the actionMode flag from #515: - **Continuous engine loop:** in action mode update() bypasses turn phases entirely. Each worm is driven by a per-tick ActionInput (setActionInput: moveDir, aimAngle, jump, fire, weapon) sampled every fixed step; stepWorm walk/steer gates accept the per-worm input instead of active-worm/phase checks"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/515",
+            "date": "2026-12-14T21:46:49Z",
+            "title": "ActionMode flag plumbing end to end",
+            "context": "merged pull request #515 on 2026-12-14: feat(action): actionMode flag plumbing end to end - ## What End-to-end plumbing for actionMode (no behaviour change yet): - GameSettings.actionMode / MatchConfig.actionMode, default false; sanitizeSettings accepts only literal true. - Persisted as a match setting in settings v2 (splitSettings/flattenSettings, migration-safe for old saves). - API validation rejects non-boolean actionMode; mock server types, match-record input and keyOf carry it; Lam"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/514",
+            "date": "2026-12-14T20:55:59Z",
+            "title": "Post-#506 truth pass (camera rule, ENGINE_VERSION 22/23, online shipped)",
+            "context": "merged pull request #514 on 2026-12-14: docs: post-#506 truth pass (camera rule, ENGINE_VERSION 22/23, online shipped) - ## What Librarian truth pass after #506 (which itself followed #504 camera and #505 shelves): - docs/ARCHITECTURE.md: records ENGINE_VERSION 22 (seed-generated shelves, #502) and 23 (deepest-level merge window, #506 — naming desert777/canyon777/highlands4242 as still open); camera paragraph now states the rule — projectile centroid or active worm only, mobs never camera targets (#504), no overview"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/507",
+            "date": "2026-12-14T20:54:16Z",
+            "title": "Lock action-mode prototype decisions (#492 planning)",
+            "context": "merged pull request #507 on 2026-12-14: docs(spec): lock action-mode prototype decisions (#492 planning) - ## What Updates docs/specs/action-mode.md with the planning decisions from the #492 exploration: - **Camera:** locked to the player's worm with a light (~10–15%) bias toward the aim cursor; no projectile-follow yank in action mode; no overview/minimap/zoom-out (the #503 design rule, now recorded in the spec). - **Arena:** current six maps at current world size for the prototype; the medium 2–3-scr"
+          },
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/469",
+            "date": "2026-12-12T08:25:11Z",
+            "title": "Add sample pool with synthesized fallback",
+            "context": "open pull request #469 updated 2026-12-12: feat(audio): add sample pool with synthesized fallback - ## What Adds an optional sample pool behind the synthesized sound kit: - SamplePool (src/game/samplePool.ts) loads and decodes .ogg variants listed in public/sounds/sounds.json (manifest only — no audio files ship yet), with per-category and global voice caps, manifest gain and pitch jitter. Every failure (missing manifest/file, bad decode) is silent. - SoundKit.playOrSynth (src/game/audio.ts) pla"
           }
         ]
       },
@@ -329,10 +221,153 @@
         "signals": [
           {
             "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood-site/pull/382",
-            "date": "2026-12-01T02:56:49Z",
-            "title": "Render inline @mentions as distinct pills",
-            "context": "merged pull request #382 on 2026-12-01: feat(studio): render inline @mentions as distinct pills - ## What Renders inline chat mentions as distinct pills instead of plain text. New shared MentionPill in studio/_lib/mention-render.tsx (amber for @user, indigo for @agents) wired into MessageBubble (playground), WorkspaceTurnCard and the command bubble (workspaces), including plain user bubbles. ## Why Assistant turns address the user with @user per the system prompt (HITL question convention), an"
+            "url": "https://github.com/fworks-tech/agenthood-site/pull/391",
+            "date": "2026-12-15T08:03:24Z",
+            "title": "Stabilize mobile config bottom-sheet locator",
+            "context": "merged pull request #391 on 2026-12-15: test(e2e): stabilize mobile config bottom-sheet locator - ## What Makes the mobile playground config bottom-sheet e2e more robust by using a semantic button locator and explicit visibility checks. ## Why e2e/responsive.spec.ts (\"config opens in the bottom sheet on mobile, no in-page overlay\") flaked with a 60s timeout on PRs #389/#390 and also on main (run 49450917318), while the rest of the Playwright suite passed (156 passed / 1 failed). The test used"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/agenthood-site/pull/390",
+            "date": "2026-12-15T03:39:09Z",
+            "title": "Raise mcp docs rate limit to 120/min",
+            "context": "merged pull request #390 on 2026-12-15: fix(middleware): raise mcp docs rate limit to 120/min - ## What Raises the /api/mcp middleware rate limit from 60/min to 120/min (same budget as workspaces) and updates the middleware tests. ## Why The MCP docs limiter is keyed by client IP, but Studio server-to-server self-calls share the same Vercel egress IPs, so the budget is effectively per deploy rather than per user. 60/min can 429 legitimate search calls under normal use (#378, follow-up from #"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/agenthood-site/pull/389",
+            "date": "2026-12-15T03:38:55Z",
+            "title": "Note mcp rate limit in adr-013 follow-up",
+            "context": "merged pull request #389 on 2026-12-15: docs(adr): note mcp rate limit in adr-013 follow-up - ## What Adds one follow-up bullet to docs/adr/013-mcp-remote-only.md documenting the MCP docs rate limit introduced in #377 and raised to 120/min in #378. ## Why The ADR-013 follow-up section described the bearer gate for POST /api/mcp/docs but omitted the middleware rate limiter added in #377 (follow-up finding from #377 review, #379). The note reflects the final 120/min budget (same as /api/stud"
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "flabs.tech": {
+      "fingerprint": {
+        "description": "Personal portfolio and engineering playground by Fábio Borges, a full-stack and AI engineer in Brazil. Built with Next.js 16, Mantine, MDX, an AI assistant, and a browser quiz, with Vitest, Playwright, Storybook, and Lighthouse CI.",
+        "topics": [
+          "accessibility",
+          "ai-assistant",
+          "full-stack",
+          "lighthouse-ci",
+          "mantine",
+          "mdx",
+          "nextjs",
+          "playwright",
+          "portfolio",
+          "react",
+          "storybook",
+          "typescript",
+          "vercel",
+          "vitest"
+        ],
+        "signals": [
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/flabs.tech/pull/332",
+            "date": "2026-12-15T06:26:30Z",
+            "title": "Add S3 image storage helper and upload route",
+            "context": "open pull request #332 updated 2026-12-15: feat: add S3 image storage helper and upload route - First step of the AWS integration: S3-backed image storage. - src/lib/s3.ts: S3 client + uploadFile, deleteFile, getPresignedUrl, publicUrl; credentials come from the SDK default chain. - POST /api/upload: auth-gated multipart upload (5 MB cap, image content types) returning { url, key }. - scripts/upload-images-to-s3.ts + npm run upload:images: one-off migration of public/ images. - next.config.m"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/flabs.tech/pull/335",
+            "date": "2026-12-14T16:39:30Z",
+            "title": "Remove latest two opencode blog posts",
+            "context": "merged pull request #335 on 2026-12-14: chore(blog): remove latest two opencode blog posts - ## What Deletes the two most recent OpenCode blog posts by publishedAt: - src/content/blog/mimo-v2.5-removed-from-opencode-go.mdx (2026-09-17) - src/content/blog/opencode-go-session-header-required.mdx (2026-09-07) ## Why Requested removal of the latest two OpenCode-related posts from the site. ## How to test 1. Run grep -r \"mimo-v2.5-removed-from-opencode-go\\|opencode-go-session-header-required\""
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "agenthood": {
+      "fingerprint": {
+        "description": "Open-source AI engineering team for the whole software lifecycle: 20 portable SKILL.md members, an autonomous TypeScript CLI/runtime, MCP tools, and tamper-evident decision provenance, with a companion browser Studio and docs.",
+        "topics": [
+          "agent-framework",
+          "agent-skills",
+          "agenthood",
+          "agentic-ai",
+          "audit-trail",
+          "ci-cd",
+          "cli",
+          "developer-tools",
+          "git-hooks",
+          "markdown",
+          "mcp",
+          "multi-agent",
+          "npm",
+          "open-source",
+          "opencode",
+          "provenance",
+          "typescript"
+        ],
+        "signals": [
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/agenthood/pull/1201",
+            "date": "2026-12-15T06:13:55Z",
+            "title": "Rewrite prose in a plainer, more human voice",
+            "context": "open pull request #1201 updated 2026-12-15: docs(academy): rewrite prose in a plainer, more human voice - Closes #1200 ## What Rewrites the prose of all 37 files under docs/academy/ (root docs, three level indexes, 27 lessons, the skills references and the postmortem example) in a plainer, more human voice. ARTICLE_TEMPLATE.md is fixed first so new articles do not reintroduce the pattern. Removed: aphorism hooks on every article, \"not X; it is Y\" parallelism, the repeated \"In production,\" opener, puff"
+          },
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/agenthood/pull/1190",
+            "date": "2026-12-15T02:56:46Z",
+            "title": "v4.5.2",
+            "context": "open pull request #1190 updated 2026-12-15: chore(release): v4.5.2 - ## 4.5.2(https://github.com/fworks-tech/agenthood/compare/v4.5.1...v4.5.2) (2026-12-15) ### Bug Fixes - **Npm:** declare @opencode/plugin as optional peer (#1191)"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/agenthood/pull/1191",
+            "date": "2026-12-07T22:10:23Z",
+            "title": "Declare @opencode/plugin as optional peer",
+            "context": "merged pull request #1191 on 2026-12-07: fix(npm): declare @opencode/plugin as optional peer - Closes #1175 What changed: - Declares @opencode/plugin as optional peer dependency - Documents companion install for the opencode plugin path - Adds regression test for the peer declaration Why: - dist/opencode-plugin.js imports @opencode/plugin at runtime but it was dev-only, causing ERR_MODULE_NOT_FOUND on plain installs. Moving to dependencies would ship the vulnerable cross-spawn tree to prod,"
+          },
+          {
+            "kind": "release",
+            "url": "https://github.com/fworks-tech/agenthood/releases/tag/v4.5.1",
+            "date": "2026-12-04T22:44:47Z",
+            "title": "v4.5.1",
+            "context": "release v4.5.1 published 2026-12-04: v4.5.1"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/agenthood/pull/1187",
+            "date": "2026-12-04T19:38:37Z",
+            "title": "Bound remote and MCP input sizes",
+            "context": "merged pull request #1187 on 2026-12-04: fix(input): bound remote and MCP input sizes - ## What changed The runtime enforces the 1 MiB limit while streaming remote skill responses, rejects oversized MCP stdio messages, and reports the package version in MCP metadata. ## Why A remote response without a trustworthy Content-Length or an unterminated MCP message could grow in memory without bound. The MCP server also reported a stale version. ## How to test 1. Run npm test -- tests/unit/"
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "trucksafe": {
+      "fingerprint": {
+        "description": "Portfolio demo for weather-aware truck routing: Django API and React/MapLibre frontend with deterministic weather/load risk rules, three-route comparison, checkpoint ETAs, and a 0–48h forecast heatmap. Demo weather is simulated.",
+        "topics": [
+          "django",
+          "maplibre",
+          "openmeteo",
+          "osrm",
+          "portfolio",
+          "python",
+          "react",
+          "risk-analysis",
+          "route-planning",
+          "truck-routing",
+          "typescript",
+          "weather"
+        ],
+        "signals": [
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/trucksafe/pull/28",
+            "date": "2026-12-04T23:38:29Z",
+            "title": "Add no-backend demo mode with MSW browser worker",
+            "context": "merged pull request #28 on 2026-12-04: feat(web): add no-backend demo mode with MSW browser worker - ## What Production becomes a static Vercel bundle with zero AWS resources. When VITE_DEMO_MODE=true, the app serves the route-plan and weather-grid contract from an MSW browser worker instead of Django: fixed mockSuccess plan plus a deterministic offset-varying weather grid, lazy-loaded so the normal bundle is untouched. Local dev, unit tests, and Playwright e2e keep targeting the real backend unc"
           }
         ]
       },
