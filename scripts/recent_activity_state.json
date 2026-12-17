@@ -1,65 +1,76 @@
 {
   "repos": {
-    "chaintelescope": {
+    "agenthood": {
       "fingerprint": {
-        "description": "Crypto market-intelligence app: live price trends, rights-gated news (SEC + Federal Register), watchlists and simulation-only paper trading in virtual USDT. Python/Streamlit reference app being ported to a Hapi.js + TypeScript API and React/Vite client (pnpm monorepo, AWS ECS/RDS).",
+        "description": "Open-source AI engineering team for the whole software lifecycle: 20 portable SKILL.md members, an autonomous TypeScript CLI/runtime, MCP tools, and tamper-evident decision provenance, with a companion browser Studio and docs.",
         "topics": [
-          "crypto-alerts",
-          "cryptocurrency",
-          "dashboard",
-          "data-visualization",
-          "fastapi",
-          "fintech",
-          "hapi",
-          "market-analysis",
-          "monorepo",
-          "news-aggregation",
-          "pandas",
-          "paper-trading",
-          "plotly",
-          "python",
-          "react",
-          "risk-analysis",
-          "streamlit",
-          "typescript",
-          "vite",
-          "watchlist"
+          "agent-framework",
+          "agent-skills",
+          "agenthood",
+          "agentic-ai",
+          "audit-trail",
+          "ci-cd",
+          "cli",
+          "developer-tools",
+          "git-hooks",
+          "markdown",
+          "mcp",
+          "multi-agent",
+          "npm",
+          "open-source",
+          "opencode",
+          "provenance",
+          "typescript"
         ],
         "signals": [
           {
             "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/245",
-            "date": "2026-12-15T08:11:28Z",
-            "title": "Add single-instance ec2 demo stack and ssm deploy workflow",
-            "context": "open pull request #245 updated 2026-12-15: feat(infra): add single-instance ec2 demo stack and ssm deploy workflow - ## What Adds an additive EC2 demo deployment path: infra/lib/ec2-demo.ts (t4g.micro, Elastic IP, SSM instance role with ECR pull + Secrets Manager read, Caddy HTTPS on the existing RDS), an OIDC deploy role scoped to ECR push + SSMSendCommand, and .github/workflows/deploy-ec2.yml which publishes the image and applies it on the instance through SSM (infra/ec2/deploy.sh: pull, materialize .env, run"
+            "url": "https://github.com/fworks-tech/agenthood/pull/1209",
+            "date": "2026-12-16T23:40:14Z",
+            "title": "v4.6.1",
+            "context": "open pull request #1209 updated 2026-12-16: chore(release): v4.6.1 - ## 4.6.1(https://github.com/fworks-tech/agenthood/compare/v4.6.0...v4.6.1) (2026-12-16) ### Bug Fixes - **Ci:** repair pr standards workflow and refresh badges (#1208)"
           },
           {
             "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/243",
-            "date": "2026-12-15T02:40:02Z",
-            "title": "Drop invalid describe-services include and document live oidc trust",
-            "context": "merged pull request #243 on 2026-12-15: ci: drop invalid describe-services include and document live oidc trust - ## What Fixes the deploy workflow's wait step (the --include flag only accepts TAGS; deployments are returned by default) and documents the live OIDC trust/policy shape actually provisioned (both sub claim formats, full ECR push action set). ## Why The first real dispatch from main pushed the image and started the ECS deployment, then failed in the wait step with an invalid-parameter error before"
+            "url": "https://github.com/fworks-tech/agenthood/pull/1208",
+            "date": "2026-12-16T23:39:30Z",
+            "title": "Repair pr standards workflow and refresh badges",
+            "context": "merged pull request #1208 on 2026-12-16: fix(ci): repair pr standards workflow and refresh badges - ## What - Fix PR Standards workflow validation failure by moving OPENCODE_API_KEY checks from step if: to env (GitHub Actions does not allow the secrets context in if: conditionals). - Refresh README badges: license/node now use dynamic npm-backed Shields badges; security badge is versioned (v4.6.0). - Refresh docs/security-audit-report.md to v4.6.0 (2026-12-16) with verified gate results. ## Why"
+          },
+          {
+            "kind": "release",
+            "url": "https://github.com/fworks-tech/agenthood/releases/tag/v4.6.0",
+            "date": "2026-12-15T23:08:42Z",
+            "title": "v4.6.0",
+            "context": "release v4.6.0 published 2026-12-15: v4.6.0"
           },
           {
             "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/241",
-            "date": "2026-12-15T02:21:46Z",
-            "title": "Add manual github actions deploy for the ecs api",
-            "context": "merged pull request #241 on 2026-12-15: ci: add manual github actions deploy for the ecs api - ## What Adds .github/workflows/deploy-api.yml, a manually dispatched workflow that deploys the Node API to ECS: assumes an AWS role via GitHub OIDC, builds and pushes the image to ECR (:<sha> + :latest), force-redeploys the ECS service, waits for stability, and smokes GET /healthz. Also documents the one-time OIDC/role setup in infra/README.md. ## Why The API only reached ECS through manual local"
+            "url": "https://github.com/fworks-tech/agenthood/pull/1205",
+            "date": "2026-12-15T10:37:46Z",
+            "title": "Remove built-in provider preference",
+            "context": "merged pull request #1205 on 2026-12-15: feat(llm): remove built-in provider preference - Closes #1204 ## What - Removes preferredProvider: 'opencode-go' from all 20 member specs and the custom-member default in MemberRegistry; MemberSpec.preferredProvider stays as an opt-in host pin only. - MemberRunner resolves the provider from config.provider, then an opt-in host pin, then the providers order. With no provider config it uses the sole provider key in the environment (detectSoleProvi"
           },
           {
             "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/240",
-            "date": "2026-12-14T21:42:55Z",
-            "title": "Add tp/sl, dca and grid strategy kinds to the replay engine",
-            "context": "merged pull request #240 on 2026-12-14: feat(paper): add tp/sl, dca and grid strategy kinds to the replay engine - ## What Adds three paper-trading capabilities on top of the existing deterministic replay engine: - **TP/SL on signal strategies** — optional takeProfitPct/stopLossPct; touch (high/low) decided at candle close, executed as market at next open, SL wins ties. - **DCA kind** — base order plus safety orders (resting limits below VWAP, size multipliers), take-profit aggregated on the lot VWAP, optional"
+            "url": "https://github.com/fworks-tech/agenthood/pull/1201",
+            "date": "2026-12-15T08:33:19Z",
+            "title": "Rewrite prose in a plainer, more human voice",
+            "context": "merged pull request #1201 on 2026-12-15: docs(academy): rewrite prose in a plainer, more human voice - Closes #1200 ## What Rewrites the prose of the Academy docs under docs/academy/ (root docs, level indexes, lessons, skills references, postmortem example) in a plainer, more human voice. ARTICLE_TEMPLATE.md is fixed first so new articles do not reintroduce the pattern. Follow-up review fixes (CodeRabbit #6343715127, #6347038811): corrected factual/accuracy issues surfaced in review (LLM/tool valid"
           },
           {
             "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/238",
-            "date": "2026-12-11T22:23:57Z",
-            "title": "Route /api rewrites to the node alb instead of hasheyes",
-            "context": "merged pull request #238 on 2026-12-11: fix(web): route /api rewrites to the node alb instead of hasheyes - ## What One-line change in apps/web/vercel.json: the /api/:path* rewrite now targets https://api.chaintelescope.flabs.tech (Node ALB) instead of https://hasheyes.flabs.tech. ## Why Post-merge smoke testing of #237 found that GET /api/news through the web domain returns , while https://api.chaintelescope.flabs.tech/api/news serves the SEC/Federal Register items. The hasheyes deployment cannot reach"
+            "url": "https://github.com/fworks-tech/agenthood/pull/1191",
+            "date": "2026-12-07T22:10:23Z",
+            "title": "Declare @opencode/plugin as optional peer",
+            "context": "merged pull request #1191 on 2026-12-07: fix(npm): declare @opencode/plugin as optional peer - Closes #1175 What changed: - Declares @opencode/plugin as optional peer dependency - Documents companion install for the opencode plugin path - Adds regression test for the peer declaration Why: - dist/opencode-plugin.js imports @opencode/plugin at runtime but it was dev-only, causing ERR_MODULE_NOT_FOUND on plain installs. Moving to dependencies would ship the vulnerable cross-spawn tree to prod,"
+          },
+          {
+            "kind": "release",
+            "url": "https://github.com/fworks-tech/agenthood/releases/tag/v4.5.1",
+            "date": "2026-12-04T22:44:47Z",
+            "title": "v4.5.1",
+            "context": "release v4.5.1 published 2026-12-04: v4.5.1"
           }
         ]
       },
@@ -91,18 +102,32 @@
         ],
         "signals": [
           {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/atlaslink/pull/444",
-            "date": "2026-12-15T08:10:08Z",
-            "title": "Refine room, projects, workspace and flow experience",
-            "context": "open pull request #444 updated 2026-12-15: feat(atlas): refine room, projects, workspace and flow experience - ## Summary - unify the Atlaslink design system across the prioritized Atlas surfaces - refine /atlas room, chat flow, mobile layout and first-run tour - add project sheet navigation with sessions and workspace tabs - improve workspace empty states and shared canvas presentation - make the flow diagram frame its measured graph reliably - default new sessions to the inbox project - fix CodeRabbit re"
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/atlaslink/pull/451",
+            "date": "2026-12-16T23:20:01Z",
+            "title": "Drop retired staging health check",
+            "context": "merged pull request #451 on 2026-12-16: ci(deploy): drop retired staging health check - ## What Removes the staging health check from the AWS deploy workflow, keeping only the production health check. ## Why staging.atlas.flabs.tech is no longer used (DNS record removed; both staging and prod pointed to the same host). The deploy workflow should not depend on the retired staging endpoint. ## How to test 1. Review .github/workflows/deploy-aws.yml. 2. Confirm the workflow now checks on"
+          },
+          {
+            "kind": "release",
+            "url": "https://github.com/fworks-tech/atlaslink/releases/tag/v3.0.0",
+            "date": "2026-12-16T05:09:23Z",
+            "title": "v3.0.0",
+            "context": "release v3.0.0 published 2026-12-16: v3.0.0"
           },
           {
             "kind": "pr",
-            "url": "https://github.com/fworks-tech/atlaslink/pull/440",
-            "date": "2026-12-11T20:20:51Z",
-            "title": "Reconcile dispatch setup failures durably",
-            "context": "merged pull request #440 on 2026-12-11: fix(daemon): reconcile dispatch setup failures durably - ## What Dispatch/setup failures are now durable and reconciled terminally (#429): - New fsync journal (src/session/dispatchFailureJournal.ts, modeled on the tenant migration journal): one file per session under <dataDir>/dispatch-failures/, atomic temp+fsync+link publish, first record wins. - The session runner (extracted from listen() into src/daemon/sessionRunner.ts) journals seed-read failures"
+            "url": "https://github.com/fworks-tech/atlaslink/pull/449",
+            "date": "2026-12-16T05:08:37Z",
+            "title": "Remove redundant my atlas sign-in button",
+            "context": "merged pull request #449 on 2026-12-16: fix(landing): remove redundant my atlas sign-in button - ## What Removes the secondary \"My Atlas · sign in\" button from the landing hero, keeping the single primary \"Sign in to open Atlas\" CTA. ## Why The landing page showed two sign-in CTAs pointing to the same destination; the extra button was redundant. ## How to test 1. Open the landing page (/). 2. Confirm only one CTA is shown: \"Sign in to open Atlas\" linking to /login?next=/atlas. 3. Confirm \"My"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/atlaslink/pull/444",
+            "date": "2026-12-16T04:41:22Z",
+            "title": "Add the room, editable workspace, project MCP and memory",
+            "context": "merged pull request #444 on 2026-12-16: feat(atlas)!: add the room, editable workspace, project MCP and memory - ## Summary - unify the Atlaslink design system across the prioritized Atlas surfaces - refine /atlas room, chat flow, mobile layout and first-run tour - add project sheet navigation with sessions and workspace tabs - improve workspace empty states and shared canvas presentation - make the flow diagram frame its measured graph reliably - default new sessions to the inbox project - fix CodeRabbit re"
           },
           {
             "kind": "pr",
@@ -110,20 +135,6 @@
             "date": "2026-12-10T22:17:03Z",
             "title": "Prune docker cache when the ec2 disk is tight",
             "context": "merged pull request #439 on 2026-12-10: ci(deploy): prune docker cache when the ec2 disk is tight - ## What deploy-aws.yml: before docker compose up -d --build, check root disk usage on the EC2 host; when above 70%, run docker builder prune -af and docker image prune -f. One file, +7 lines, no other behavior change. ## Why The stack deploys to a t4g.micro with a 20 GB volume and nothing ever pruned the build cache. On 2026-11-24 a deploy failed with no space left on device mid-build; the instanc"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/atlaslink/pull/438",
-            "date": "2026-12-10T17:46:38Z",
-            "title": "Publish host write batches recoverably",
-            "context": "merged pull request #438 on 2026-12-10: fix(workspace): publish host write batches recoverably - ## What applySessionWrite now publishes a host write batch all-or-nothing: - **Pre-flight** validates every target (symlink, reserved/escaping path, duplicate target, link-free parent chain) before anything touches disk, so a bad target anywhere in the batch fails the whole batch instead of leaving earlier files behind. - **Snapshot + staging**: existing targets are copied to .atlas-tmp-* backups"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/atlaslink/pull/435",
-            "date": "2026-12-09T02:48:56Z",
-            "title": "Refetch notifications immediately on identity switch",
-            "context": "merged pull request #435 on 2026-12-09: fix(dashboard): refetch notifications immediately on identity switch - ## What The notifications poll effect now depends on the signed-in identity, so a tenant switch triggers its own snapshot instead of leaving empty bells until the next 15s tick. Stale-snapshot guards are unchanged: late responses from the previous identity are still discarded. The test mock for getNotifications became identity-sensitive (tenant B resolves its own empty snapshot), plus a new test p"
           }
         ]
       },
@@ -153,10 +164,17 @@
         "signals": [
           {
             "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/520",
+            "date": "2026-12-16T17:53:11Z",
+            "title": "Lives/vest/respawn, rope, CPU bot, HUD and replay soak",
+            "context": "open pull request #520 updated 2026-12-16: feat(action): lives/vest/respawn, rope, CPU bot, HUD and replay soak - ## What Completes the real-time action-mode battery behind MatchConfig.actionMode (duel unchanged with the flag off): - **#512 lives, vest, parachute respawn** — 2 lives per worm; death with a life left schedules a seeded parachute drop (2.5s, ~140px/s, no fall damage, no iframes) reset to the default loadout with no vest. Ballistic vest: up to 3 plates × 50 durability absorbing 50% of each hit be"
+          },
+          {
+            "kind": "pr",
             "url": "https://github.com/fworks-tech/wormage-demo/pull/518",
-            "date": "2026-12-15T08:03:30Z",
+            "date": "2026-12-15T08:53:29Z",
             "title": "Repair subsoil mob connectivity and harden the floor-graph executor",
-            "context": "open pull request #518 updated 2026-12-15: fix(game): repair subsoil mob connectivity and harden the floor-graph executor - ## What Generation connectivity repair for subsoil mobs (#495 continuation), plus planner/executor hardening in the floor graph: - connectMobFloors (terrain): after tunnels and pockets, floods the exact mob floor graph from the centre and far-east surface theatres and makes a bounded repair pass of diagonal connector ramps (bin-spread, mirror-Z, up to 32; crust-breaching landings recorded as entra"
+            "context": "merged pull request #518 on 2026-12-15: fix(game): repair subsoil mob connectivity and harden the floor-graph executor - ## What Generation connectivity repair for subsoil mobs (#495 continuation), plus planner/executor hardening in the floor graph: - connectMobFloors (terrain): after tunnels and pockets, floods the exact mob floor graph from the centre and far-east surface theatres and makes a bounded repair pass of diagonal connector ramps (bin-spread, mirror-Z, up to 32; crust-breaching landings recorded as entra"
           },
           {
             "kind": "pr",
@@ -180,18 +198,69 @@
             "context": "merged pull request #514 on 2026-12-14: docs: post-#506 truth pass (camera rule, ENGINE_VERSION 22/23, online shipped) - ## What Librarian truth pass after #506 (which itself followed #504 camera and #505 shelves): - docs/ARCHITECTURE.md: records ENGINE_VERSION 22 (seed-generated shelves, #502) and 23 (deepest-level merge window, #506 — naming desert777/canyon777/highlands4242 as still open); camera paragraph now states the rule — projectile centroid or active worm only, mobs never camera targets (#504), no overview"
           },
           {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/507",
-            "date": "2026-12-14T20:54:16Z",
-            "title": "Lock action-mode prototype decisions (#492 planning)",
-            "context": "merged pull request #507 on 2026-12-14: docs(spec): lock action-mode prototype decisions (#492 planning) - ## What Updates docs/specs/action-mode.md with the planning decisions from the #492 exploration: - **Camera:** locked to the player's worm with a light (~10–15%) bias toward the aim cursor; no projectile-follow yank in action mode; no overview/minimap/zoom-out (the #503 design rule, now recorded in the spec). - **Arena:** current six maps at current world size for the prototype; the medium 2–3-scr"
-          },
-          {
             "kind": "open_pr",
             "url": "https://github.com/fworks-tech/wormage-demo/pull/469",
             "date": "2026-12-12T08:25:11Z",
             "title": "Add sample pool with synthesized fallback",
             "context": "open pull request #469 updated 2026-12-12: feat(audio): add sample pool with synthesized fallback - ## What Adds an optional sample pool behind the synthesized sound kit: - SamplePool (src/game/samplePool.ts) loads and decodes .ogg variants listed in public/sounds/sounds.json (manifest only — no audio files ship yet), with per-category and global voice caps, manifest gain and pitch jitter. Every failure (missing manifest/file, bad decode) is silent. - SoundKit.playOrSynth (src/game/audio.ts) pla"
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "chaintelescope": {
+      "fingerprint": {
+        "description": "Crypto market-intelligence app: live price trends, rights-gated news (SEC + Federal Register), watchlists and simulation-only paper trading in virtual USDT. Python/Streamlit reference app being ported to a Hapi.js + TypeScript API and React/Vite client (pnpm monorepo, AWS ECS/RDS).",
+        "topics": [
+          "crypto-alerts",
+          "cryptocurrency",
+          "dashboard",
+          "data-visualization",
+          "fastapi",
+          "fintech",
+          "hapi",
+          "market-analysis",
+          "monorepo",
+          "news-aggregation",
+          "pandas",
+          "paper-trading",
+          "plotly",
+          "python",
+          "react",
+          "risk-analysis",
+          "streamlit",
+          "typescript",
+          "vite",
+          "watchlist"
+        ],
+        "signals": [
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/249",
+            "date": "2026-12-16T04:06:51Z",
+            "title": "Add dependabot, issue forms, coverage reporting and editor config",
+            "context": "merged pull request #249 on 2026-12-16: chore(repo): add dependabot, issue forms, coverage reporting and editor config - ## What Implements the #141 hygiene items that were still open: weekly Dependabot config (npm at the workspace root, pip in apps/python, GitHub Actions; grouped production/dev updates, max 5 open PRs each); bug and feature issue forms with required reproduction/environment/gate-output fields, plus config.yml linking the existing refactor-spec template (blank issues stay enabled); advisory coverage"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/248",
+            "date": "2026-12-16T02:04:05Z",
+            "title": "Decommission ECS/ALB and run news job on EC2 via SSM",
+            "context": "merged pull request #248 on 2026-12-16: chore(infra): decommission ECS/ALB and run news job on EC2 via SSM - ## What Step 5 of #244 (the DNS flip, step 4, is already live and verified): removes the ECS/ALB stack (lib/api.ts, the deploy-api.yml workflow, four CloudWatch alarms) and re-homes the hourly news writer from a Fargate task to EventBridge → SSM SendCommand on the EC2 instance (lib/jobs.ts: pull chaintelescope/news-job:latest, run with /opt/ct/.env, logs to /aws/ssm/news-job). The instance role ga"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/247",
+            "date": "2026-12-16T00:35:50Z",
+            "title": "Refresh deployment, architecture and status docs for ec2 era",
+            "context": "merged pull request #247 on 2026-12-16: docs: refresh deployment, architecture and status docs for ec2 era - ## What Refreshes the docs that had drifted behind the code: docs/deployment.md (was a Streamlit/VPS-era runbook with a wrong clone URL and a fictional compose file) is rewritten around the actual topology — Vercel rewrites, ECS production path via deploy-api.yml, the deployed EC2 candidate via deploy-ec2.yml pending the #244 DNS cutover, disjoint ECR tag namespaces, and the preserved WEB_ORIGIN/A"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/chaintelescope/pull/246",
+            "date": "2026-12-15T09:15:37Z",
+            "title": "Treat refresh 401 as anonymous instead of a form error",
+            "context": "merged pull request #246 on 2026-12-15: fix(web): treat refresh 401 as anonymous instead of a form error - ## What Treats a 401 from auth/refresh as the expected anonymous state instead of a slice error: the session is cleared and status returns to idle with no error. Login/register 401s (e.g. invalid credentials) and transport failures still surface as errors exactly as before. ## Why On first visit (no refresh cookie), the bootstrap refresh fails with missing_refresh_token, the shared rejected reduce"
           }
         ]
       },
@@ -277,68 +346,6 @@
             "date": "2026-12-14T16:39:30Z",
             "title": "Remove latest two opencode blog posts",
             "context": "merged pull request #335 on 2026-12-14: chore(blog): remove latest two opencode blog posts - ## What Deletes the two most recent OpenCode blog posts by publishedAt: - src/content/blog/mimo-v2.5-removed-from-opencode-go.mdx (2026-09-17) - src/content/blog/opencode-go-session-header-required.mdx (2026-09-07) ## Why Requested removal of the latest two OpenCode-related posts from the site. ## How to test 1. Run grep -r \"mimo-v2.5-removed-from-opencode-go\\|opencode-go-session-header-required\""
-          }
-        ]
-      },
-      "source": "llm"
-    },
-    "agenthood": {
-      "fingerprint": {
-        "description": "Open-source AI engineering team for the whole software lifecycle: 20 portable SKILL.md members, an autonomous TypeScript CLI/runtime, MCP tools, and tamper-evident decision provenance, with a companion browser Studio and docs.",
-        "topics": [
-          "agent-framework",
-          "agent-skills",
-          "agenthood",
-          "agentic-ai",
-          "audit-trail",
-          "ci-cd",
-          "cli",
-          "developer-tools",
-          "git-hooks",
-          "markdown",
-          "mcp",
-          "multi-agent",
-          "npm",
-          "open-source",
-          "opencode",
-          "provenance",
-          "typescript"
-        ],
-        "signals": [
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1201",
-            "date": "2026-12-15T06:13:55Z",
-            "title": "Rewrite prose in a plainer, more human voice",
-            "context": "open pull request #1201 updated 2026-12-15: docs(academy): rewrite prose in a plainer, more human voice - Closes #1200 ## What Rewrites the prose of all 37 files under docs/academy/ (root docs, three level indexes, 27 lessons, the skills references and the postmortem example) in a plainer, more human voice. ARTICLE_TEMPLATE.md is fixed first so new articles do not reintroduce the pattern. Removed: aphorism hooks on every article, \"not X; it is Y\" parallelism, the repeated \"In production,\" opener, puff"
-          },
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1190",
-            "date": "2026-12-15T02:56:46Z",
-            "title": "v4.5.2",
-            "context": "open pull request #1190 updated 2026-12-15: chore(release): v4.5.2 - ## 4.5.2(https://github.com/fworks-tech/agenthood/compare/v4.5.1...v4.5.2) (2026-12-15) ### Bug Fixes - **Npm:** declare @opencode/plugin as optional peer (#1191)"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1191",
-            "date": "2026-12-07T22:10:23Z",
-            "title": "Declare @opencode/plugin as optional peer",
-            "context": "merged pull request #1191 on 2026-12-07: fix(npm): declare @opencode/plugin as optional peer - Closes #1175 What changed: - Declares @opencode/plugin as optional peer dependency - Documents companion install for the opencode plugin path - Adds regression test for the peer declaration Why: - dist/opencode-plugin.js imports @opencode/plugin at runtime but it was dev-only, causing ERR_MODULE_NOT_FOUND on plain installs. Moving to dependencies would ship the vulnerable cross-spawn tree to prod,"
-          },
-          {
-            "kind": "release",
-            "url": "https://github.com/fworks-tech/agenthood/releases/tag/v4.5.1",
-            "date": "2026-12-04T22:44:47Z",
-            "title": "v4.5.1",
-            "context": "release v4.5.1 published 2026-12-04: v4.5.1"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1187",
-            "date": "2026-12-04T19:38:37Z",
-            "title": "Bound remote and MCP input sizes",
-            "context": "merged pull request #1187 on 2026-12-04: fix(input): bound remote and MCP input sizes - ## What changed The runtime enforces the 1 MiB limit while streaming remote skill responses, rejects oversized MCP stdio messages, and reports the package version in MCP metadata. ## Why A remote response without a trustworthy Content-Length or an unterminated MCP message could grow in memory without bound. The MCP server also reported a stale version. ## How to test 1. Run npm test -- tests/unit/"
           }
         ]
       },

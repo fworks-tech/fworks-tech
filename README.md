@@ -23,10 +23,10 @@
 | Repository | Description | Last Update (MM/DD/YYYY) |
 |---|---|---|
 | [flabs.tech](https://github.com/fworks-tech/flabs.tech) | Next.js 16 portfolio and engineering playground — Mantine UI, MDX blog, dynamic OG images, AI assistant, browser quiz, Vitest + Playwright, Storybook 10, axe-core WCAG 2.1 AA checks and Lighthouse CI. Live at [flabs.tech](https://flabs.tech) | 12/14/2026 |
-| [agenthood](https://github.com/fworks-tech/agenthood) | Open-source AI engineering team — 20 portable SKILL.md members, an autonomous TypeScript runtime/CLI, MCP tools and tamper-evident decision provenance, with a companion browser Studio. Published on [npm](https://www.npmjs.com/package/agenthood) | 12/15/2026 |
-| [agenthood-site](https://github.com/fworks-tech/agenthood-site) | Official Agenthood platform — documentation, Academy and a live browser Studio for chatting with 20 AI members and orchestrating multi-agent workspaces. Live at [agenthood.flabs.tech](https://agenthood.flabs.tech) | 12/15/2026 |
-| [atlaslink](https://github.com/fworks-tech/atlaslink) | *(experimental)* Agenthood-powered shared workspace for live human–AI task sessions, with a visual agent DAG, SSE/WebSocket updates, human approval gates and durable SQLite/Postgres storage. Live at [atlas.flabs.tech](https://atlas.flabs.tech) | 12/11/2026 |
-| [chaintelescope](https://github.com/fworks-tech/chaintelescope) | *(under refactor)* Crypto intelligence dashboard — live price trends, watchlists, threshold alerts, RSS news, risk panels and a dashboard-grounded AI assistant in the Streamlit app; a Hapi.js/TypeScript API and React 19 + Vite client are replacing it screen by screen. Live at [chaintelescope.flabs.tech/](https://chaintelescope.flabs.tech/) | 12/15/2026 |
+| [agenthood](https://github.com/fworks-tech/agenthood) | Open-source AI engineering team — 20 portable SKILL.md members, an autonomous TypeScript runtime/CLI, MCP tools and tamper-evident decision provenance, with a companion browser Studio. Published on [npm](https://www.npmjs.com/package/agenthood) | 12/16/2026 |
+| [agenthood-site](https://github.com/fworks-tech/agenthood-site) | Official Agenthood platform — documentation, Academy and a live browser Studio for chatting with 20 AI members and orchestrating multi-agent workspaces. Live at [agenthood.flabs.tech](https://agenthood.flabs.tech) | 12/16/2026 |
+| [atlaslink](https://github.com/fworks-tech/atlaslink) | *(experimental)* Agenthood-powered shared workspace for live human–AI task sessions, with a visual agent DAG, SSE/WebSocket updates, human approval gates and durable SQLite/Postgres storage. Live at [atlas.flabs.tech](https://atlas.flabs.tech) | 12/16/2026 |
+| [chaintelescope](https://github.com/fworks-tech/chaintelescope) | *(under refactor)* Crypto intelligence dashboard — live price trends, watchlists, threshold alerts, RSS news, risk panels and a dashboard-grounded AI assistant in the Streamlit app; a Hapi.js/TypeScript API and React 19 + Vite client are replacing it screen by screen. Live at [chaintelescope.flabs.tech/](https://chaintelescope.flabs.tech/) | 12/16/2026 |
 | [wormage-demo](https://github.com/fworks-tech/wormage-demo) | *(playable demo)* Turn-based browser artillery with 2–4 teams, three worms per team by default, destructible pixel terrain, wind-aware ballistics and AI opponents that forward-simulate the same physics. Built with React 18, strict TypeScript and PixiJS. Live at [wormage.flabs.tech](https://wormage.flabs.tech) | 12/15/2026 |
 | [deeptales](https://github.com/fworks-tech/deeptales) | *(under development)* Godot 4.x horror game generator and authoring Studio — three genre blueprints, five visual styles, branching stories, consequence-driven gameplay and story/art/audio tooling. Live at [deeptales.flabs.tech](https://deeptales.flabs.tech) | 11/06/2026 |
 | [kurio-marketplace](https://github.com/fworks-tech/kurio-marketplace) | *(portfolio demo)* NFT marketplace frontend — React 19 + TypeScript, TanStack Router/Query, Tailwind v4 + shadcn/ui and Socket.IO events over browser-only MSW REST/WebSocket mocks, with Vitest and Playwright coverage. Live at [kurio-marketplace-theta.vercel.app](https://kurio-marketplace-theta.vercel.app) | 11/04/2026 |
@@ -37,17 +37,21 @@
 ## Recent Activity
 
 <!-- recent-activity:start -->
-- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Paper trading now supports take-profit, stop-loss, DCA and grid strategies
-  Take-profit and stop-loss can now be attached to signal strategies, and two new strategy kinds — DCA ladders and grids — join the same simulated paper-trading setup, still in virtual USDT. A single-instance demo deployment path is in progress, aimed at making the app easier to stand up and try.
-  [Add tp/sl, dca and grid strategy kinds to the replay engine](https://github.com/fworks-tech/chaintelescope/pull/240) · [Add single-instance ec2 demo stack and ssm deploy workflow](https://github.com/fworks-tech/chaintelescope/pull/245)
+- [**agenthood**](https://github.com/fworks-tech/agenthood) — Team members now follow your model provider setup instead of a pinned default.
+  The 4.6.0 release removes the bundled provider preference from all twenty members, so each one uses whatever is set up or the single key present in the environment. The Academy guides were also rewritten in a plainer, more human voice.
+  [Remove built-in provider preference](https://github.com/fworks-tech/agenthood/pull/1205) · [Rewrite prose in a plainer, more human voice](https://github.com/fworks-tech/agenthood/pull/1201)
 
-- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — A refreshed room, project and workspace experience is taking shape
-  The open change unifies the look of the room, chat, mobile layout and first-run tour, adds project navigation with sessions and workspace tabs, and starts new sessions in the inbox project. Workspace writes also apply all-or-nothing now, so a bad entry in a batch leaves nothing half-written.
-  [Refine room, projects, workspace and flow experience](https://github.com/fworks-tech/atlaslink/pull/444) · [Publish host write batches recoverably](https://github.com/fworks-tech/atlaslink/pull/438)
+- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — A new room and editable workspace arrive in the 3.0 release, with project memory.
+  The shared space gets a unified look, a redesigned room and chat flow, a first-run tour, and workspace tabs with clearer empty states. Project MCP and memory are part of the same release, and new sessions start in your inbox project.
+  [v3.0.0](https://github.com/fworks-tech/atlaslink/releases/tag/v3.0.0) · [Add the room, editable workspace, project MCP and memory](https://github.com/fworks-tech/atlaslink/pull/444)
 
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — A real-time action mode is taking shape alongside turn-based play
-  Behind an opt-in setting, worms can move, aim, jump and fire continuously instead of waiting for turns, with weapon cooldowns, grenade cooking and AI orders already playable. Prototype decisions — a camera locked to your own worm, no zoom-out — are written down while this first slice lands.
-  [Continuous loop slice — cooldown fire, grenade cook, mob NPC orders](https://github.com/fworks-tech/wormage-demo/pull/516) · [Lock action-mode prototype decisions (#492 planning)](https://github.com/fworks-tech/wormage-demo/pull/507)
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — A real-time action mode is taking shape, with live movement, grenades and mob orders.
+  It sits behind an off-by-default option so the classic turn-based duel is untouched for now; the first playable slice adds a continuous loop with cooldown fire, cooked grenades and NPC orders. A later open piece of work layers on lives, a ballistic vest, parachute respawns and a rope.
+  [Continuous loop slice — cooldown fire, grenade cook, mob NPC orders](https://github.com/fworks-tech/wormage-demo/pull/516) · [Lives/vest/respawn, rope, CPU bot, HUD and replay soak](https://github.com/fworks-tech/wormage-demo/pull/520)
+
+- [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Visiting for the first time no longer shows an error; you just arrive signed out.
+  Previously a first visit failed the session check and surfaced as a form error; now it quietly settles into the signed-out state. The hourly news job also moved onto the existing server as the old load-balanced setup was retired.
+  [Treat refresh 401 as anonymous instead of a form error](https://github.com/fworks-tech/chaintelescope/pull/246) · [Decommission ECS/ALB and run news job on EC2 via SSM](https://github.com/fworks-tech/chaintelescope/pull/248)
 
 - [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — MCP documentation lookups in Studio are far less likely to be turned away
   The search budget for MCP docs doubled to 120 requests a minute, so ordinary Studio searches no longer run into a limit shared across the whole deployment. The rest of the stretch was housekeeping: steadying a mobile layout check and noting the limit in the design records.
@@ -56,10 +60,6 @@
 - [**flabs.tech**](https://github.com/fworks-tech/flabs.tech) — Two recent OpenCode blog posts have been removed from the site
   The two most recent OpenCode posts no longer appear on the site. Work is also underway to move images to cloud storage, starting with a signed-in upload capped at five megabytes.
   [Remove latest two opencode blog posts](https://github.com/fworks-tech/flabs.tech/pull/335) · [Add S3 image storage helper and upload route](https://github.com/fworks-tech/flabs.tech/pull/332)
-
-- [**agenthood**](https://github.com/fworks-tech/agenthood) — The Academy lessons are being rewritten in a plainer, more human voice
-  All 37 Academy pages, from lessons to the postmortem example, are being reworked to drop repeated openers and rhetorical patterns. The latest release also makes the companion plugin optional, so plain installs no longer fail over a missing package.
-  [Rewrite prose in a plainer, more human voice](https://github.com/fworks-tech/agenthood/pull/1201) · [Declare @opencode/plugin as optional peer](https://github.com/fworks-tech/agenthood/pull/1191)
 
 - [**trucksafe**](https://github.com/fworks-tech/trucksafe) — The truck routing demo can now run with no server
   A visitor can open the route comparison, checkpoint times, and forecast map with simulated weather and a fixed sample route, all running in the browser. The extra demo layer loads only in that mode, so the regular app stays the same.
@@ -203,4 +203,4 @@
 
 ---
 
-*Last updated: Dec 15, 2026
+*Last updated: Dec 17, 2026
