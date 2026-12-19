@@ -147,8 +147,11 @@ class TestFeaturedProjectDates(unittest.TestCase):
 class TestReadmeFeaturedProjects(unittest.TestCase):
     def test_all_featured_rows_have_last_update_dates(self):
         with open(u.README_PATH, encoding="utf-8") as f:
-            rows = u.PROJECT_ROW_RE.findall(f.read())
-        self.assertEqual(len(rows), 9)
+            text = f.read()
+        rows = u.PROJECT_ROW_RE.findall(text)
+        # Every project row must match, not just the ones that do.
+        expected = sum(1 for line in text.splitlines() if line.startswith("| ["))
+        self.assertEqual(len(rows), expected)
         for repo, date in rows:
             with self.subTest(repo=repo):
                 self.assertRegex(date, r"^\d{2}/\d{2}/\d{4}$")
