@@ -1,5 +1,73 @@
 {
   "repos": {
+    "wormage-demo": {
+      "fingerprint": {
+        "description": "A turn-based browser artillery game with 2–4 teams, destructible pixel terrain, wind-aware ballistics and AI opponents that simulate the same physics. Built with React 18, TypeScript and PixiJS.",
+        "topics": [
+          "ai",
+          "artillery",
+          "browser-game",
+          "destructible-terrain",
+          "game",
+          "game-development",
+          "hotseat",
+          "multiplayer",
+          "physics",
+          "pixijs",
+          "react",
+          "shooter",
+          "singleplayer",
+          "turn-based",
+          "typescript",
+          "worms"
+        ],
+        "signals": [
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/521",
+            "date": "2026-12-18T05:04:37Z",
+            "title": "CPU loot seeking and complete soak invariants",
+            "context": "open pull request #521 updated 2026-12-18: feat(action): CPU loot seeking and complete soak invariants - ## What Follow-up to the #520 audit: implements the two remaining literal gaps that kept #508 and #511 open. - **#508 CPU loot seeking:** when no shot is scheduled (canFire false at the decision), the bot walks to the nearest beneficial crate within ACTION.cpuLootSeekRange (600px): secret when hurt, plate when below max vest, ammo when out of grenades (the only ammo action crates grant). Shared bl"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/520",
+            "date": "2026-12-18T00:44:40Z",
+            "title": "Lives/vest/respawn, rope, CPU bot, HUD and replay soak",
+            "context": "merged pull request #520 on 2026-12-18: feat(action): lives/vest/respawn, rope, CPU bot, HUD and replay soak - ## What Completes the real-time action-mode battery behind MatchConfig.actionMode (duel unchanged with the flag off): - **#512 lives, vest, parachute respawn** — 2 lives per worm; death with a life left schedules a seeded parachute drop (2.5s, ~140px/s, no fall damage, no iframes) reset to the default loadout with no vest. Ballistic vest: up to 3 plates × 50 durability absorbing 50% of each hit be"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/518",
+            "date": "2026-12-15T08:53:29Z",
+            "title": "Repair subsoil mob connectivity and harden the floor-graph executor",
+            "context": "merged pull request #518 on 2026-12-15: fix(game): repair subsoil mob connectivity and harden the floor-graph executor - ## What Generation connectivity repair for subsoil mobs (#495 continuation), plus planner/executor hardening in the floor graph: - connectMobFloors (terrain): after tunnels and pockets, floods the exact mob floor graph from the centre and far-east surface theatres and makes a bounded repair pass of diagonal connector ramps (bin-spread, mirror-Z, up to 32; crust-breaching landings recorded as entra"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/516",
+            "date": "2026-12-15T00:34:28Z",
+            "title": "Continuous loop slice — cooldown fire, grenade cook, mob NPC orders",
+            "context": "merged pull request #516 on 2026-12-15: feat(action): continuous loop slice — cooldown fire, grenade cook, mob NPC orders - ## What First playable slice of real-time action mode (#492), behind the actionMode flag from #515: - **Continuous engine loop:** in action mode update() bypasses turn phases entirely. Each worm is driven by a per-tick ActionInput (setActionInput: moveDir, aimAngle, jump, fire, weapon) sampled every fixed step; stepWorm walk/steer gates accept the per-worm input instead of active-worm/phase checks"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/515",
+            "date": "2026-12-14T21:46:49Z",
+            "title": "ActionMode flag plumbing end to end",
+            "context": "merged pull request #515 on 2026-12-14: feat(action): actionMode flag plumbing end to end - ## What End-to-end plumbing for actionMode (no behaviour change yet): - GameSettings.actionMode / MatchConfig.actionMode, default false; sanitizeSettings accepts only literal true. - Persisted as a match setting in settings v2 (splitSettings/flattenSettings, migration-safe for old saves). - API validation rejects non-boolean actionMode; mock server types, match-record input and keyOf carry it; Lam"
+          },
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/469",
+            "date": "2026-12-12T08:25:11Z",
+            "title": "Add sample pool with synthesized fallback",
+            "context": "open pull request #469 updated 2026-12-12: feat(audio): add sample pool with synthesized fallback - ## What Adds an optional sample pool behind the synthesized sound kit: - SamplePool (src/game/samplePool.ts) loads and decodes .ogg variants listed in public/sounds/sounds.json (manifest only — no audio files ship yet), with per-category and global voice caps, manifest gain and pitch jitter. Every failure (missing manifest/file, bad decode) is silent. - SoundKit.playOrSynth (src/game/audio.ts) pla"
+          }
+        ]
+      },
+      "source": "llm"
+    },
     "agenthood": {
       "fingerprint": {
         "description": "Open-source AI engineering team for the whole software lifecycle: 20 portable SKILL.md members, an autonomous TypeScript CLI/runtime, MCP tools, and tamper-evident decision provenance, with a companion browser Studio and docs.",
@@ -64,13 +132,6 @@
             "date": "2026-12-07T22:10:23Z",
             "title": "Declare @opencode/plugin as optional peer",
             "context": "merged pull request #1191 on 2026-12-07: fix(npm): declare @opencode/plugin as optional peer - Closes #1175 What changed: - Declares @opencode/plugin as optional peer dependency - Documents companion install for the opencode plugin path - Adds regression test for the peer declaration Why: - dist/opencode-plugin.js imports @opencode/plugin at runtime but it was dev-only, causing ERR_MODULE_NOT_FOUND on plain installs. Moving to dependencies would ship the vulnerable cross-spawn tree to prod,"
-          },
-          {
-            "kind": "release",
-            "url": "https://github.com/fworks-tech/agenthood/releases/tag/v4.5.1",
-            "date": "2026-12-04T22:44:47Z",
-            "title": "v4.5.1",
-            "context": "release v4.5.1 published 2026-12-04: v4.5.1"
           }
         ]
       },
@@ -135,74 +196,6 @@
             "date": "2026-12-10T22:17:03Z",
             "title": "Prune docker cache when the ec2 disk is tight",
             "context": "merged pull request #439 on 2026-12-10: ci(deploy): prune docker cache when the ec2 disk is tight - ## What deploy-aws.yml: before docker compose up -d --build, check root disk usage on the EC2 host; when above 70%, run docker builder prune -af and docker image prune -f. One file, +7 lines, no other behavior change. ## Why The stack deploys to a t4g.micro with a 20 GB volume and nothing ever pruned the build cache. On 2026-11-24 a deploy failed with no space left on device mid-build; the instanc"
-          }
-        ]
-      },
-      "source": "llm"
-    },
-    "wormage-demo": {
-      "fingerprint": {
-        "description": "A turn-based browser artillery game with 2–4 teams, destructible pixel terrain, wind-aware ballistics and AI opponents that simulate the same physics. Built with React 18, TypeScript and PixiJS.",
-        "topics": [
-          "ai",
-          "artillery",
-          "browser-game",
-          "destructible-terrain",
-          "game",
-          "game-development",
-          "hotseat",
-          "multiplayer",
-          "physics",
-          "pixijs",
-          "react",
-          "shooter",
-          "singleplayer",
-          "turn-based",
-          "typescript",
-          "worms"
-        ],
-        "signals": [
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/520",
-            "date": "2026-12-16T17:53:11Z",
-            "title": "Lives/vest/respawn, rope, CPU bot, HUD and replay soak",
-            "context": "open pull request #520 updated 2026-12-16: feat(action): lives/vest/respawn, rope, CPU bot, HUD and replay soak - ## What Completes the real-time action-mode battery behind MatchConfig.actionMode (duel unchanged with the flag off): - **#512 lives, vest, parachute respawn** — 2 lives per worm; death with a life left schedules a seeded parachute drop (2.5s, ~140px/s, no fall damage, no iframes) reset to the default loadout with no vest. Ballistic vest: up to 3 plates × 50 durability absorbing 50% of each hit be"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/518",
-            "date": "2026-12-15T08:53:29Z",
-            "title": "Repair subsoil mob connectivity and harden the floor-graph executor",
-            "context": "merged pull request #518 on 2026-12-15: fix(game): repair subsoil mob connectivity and harden the floor-graph executor - ## What Generation connectivity repair for subsoil mobs (#495 continuation), plus planner/executor hardening in the floor graph: - connectMobFloors (terrain): after tunnels and pockets, floods the exact mob floor graph from the centre and far-east surface theatres and makes a bounded repair pass of diagonal connector ramps (bin-spread, mirror-Z, up to 32; crust-breaching landings recorded as entra"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/516",
-            "date": "2026-12-15T00:34:28Z",
-            "title": "Continuous loop slice — cooldown fire, grenade cook, mob NPC orders",
-            "context": "merged pull request #516 on 2026-12-15: feat(action): continuous loop slice — cooldown fire, grenade cook, mob NPC orders - ## What First playable slice of real-time action mode (#492), behind the actionMode flag from #515: - **Continuous engine loop:** in action mode update() bypasses turn phases entirely. Each worm is driven by a per-tick ActionInput (setActionInput: moveDir, aimAngle, jump, fire, weapon) sampled every fixed step; stepWorm walk/steer gates accept the per-worm input instead of active-worm/phase checks"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/515",
-            "date": "2026-12-14T21:46:49Z",
-            "title": "ActionMode flag plumbing end to end",
-            "context": "merged pull request #515 on 2026-12-14: feat(action): actionMode flag plumbing end to end - ## What End-to-end plumbing for actionMode (no behaviour change yet): - GameSettings.actionMode / MatchConfig.actionMode, default false; sanitizeSettings accepts only literal true. - Persisted as a match setting in settings v2 (splitSettings/flattenSettings, migration-safe for old saves). - API validation rejects non-boolean actionMode; mock server types, match-record input and keyOf carry it; Lam"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/514",
-            "date": "2026-12-14T20:55:59Z",
-            "title": "Post-#506 truth pass (camera rule, ENGINE_VERSION 22/23, online shipped)",
-            "context": "merged pull request #514 on 2026-12-14: docs: post-#506 truth pass (camera rule, ENGINE_VERSION 22/23, online shipped) - ## What Librarian truth pass after #506 (which itself followed #504 camera and #505 shelves): - docs/ARCHITECTURE.md: records ENGINE_VERSION 22 (seed-generated shelves, #502) and 23 (deepest-level merge window, #506 — naming desert777/canyon777/highlands4242 as still open); camera paragraph now states the rule — projectile centroid or active worm only, mobs never camera targets (#504), no overview"
-          },
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/469",
-            "date": "2026-12-12T08:25:11Z",
-            "title": "Add sample pool with synthesized fallback",
-            "context": "open pull request #469 updated 2026-12-12: feat(audio): add sample pool with synthesized fallback - ## What Adds an optional sample pool behind the synthesized sound kit: - SamplePool (src/game/samplePool.ts) loads and decodes .ogg variants listed in public/sounds/sounds.json (manifest only — no audio files ship yet), with per-category and global voice caps, manifest gain and pitch jitter. Every failure (missing manifest/file, bad decode) is silent. - SoundKit.playOrSynth (src/game/audio.ts) pla"
           }
         ]
       },
@@ -346,35 +339,6 @@
             "date": "2026-12-14T16:39:30Z",
             "title": "Remove latest two opencode blog posts",
             "context": "merged pull request #335 on 2026-12-14: chore(blog): remove latest two opencode blog posts - ## What Deletes the two most recent OpenCode blog posts by publishedAt: - src/content/blog/mimo-v2.5-removed-from-opencode-go.mdx (2026-09-17) - src/content/blog/opencode-go-session-header-required.mdx (2026-09-07) ## Why Requested removal of the latest two OpenCode-related posts from the site. ## How to test 1. Run grep -r \"mimo-v2.5-removed-from-opencode-go\\|opencode-go-session-header-required\""
-          }
-        ]
-      },
-      "source": "llm"
-    },
-    "trucksafe": {
-      "fingerprint": {
-        "description": "Portfolio demo for weather-aware truck routing: Django API and React/MapLibre frontend with deterministic weather/load risk rules, three-route comparison, checkpoint ETAs, and a 0–48h forecast heatmap. Demo weather is simulated.",
-        "topics": [
-          "django",
-          "maplibre",
-          "openmeteo",
-          "osrm",
-          "portfolio",
-          "python",
-          "react",
-          "risk-analysis",
-          "route-planning",
-          "truck-routing",
-          "typescript",
-          "weather"
-        ],
-        "signals": [
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/trucksafe/pull/28",
-            "date": "2026-12-04T23:38:29Z",
-            "title": "Add no-backend demo mode with MSW browser worker",
-            "context": "merged pull request #28 on 2026-12-04: feat(web): add no-backend demo mode with MSW browser worker - ## What Production becomes a static Vercel bundle with zero AWS resources. When VITE_DEMO_MODE=true, the app serves the route-plan and weather-grid contract from an MSW browser worker instead of Django: fixed mockSuccess plan plus a deterministic offset-varying weather grid, lazy-loaded so the normal bundle is untouched. Local dev, unit tests, and Playwright e2e keep targeting the real backend unc"
           }
         ]
       },
