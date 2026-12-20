@@ -1,5 +1,50 @@
 {
   "repos": {
+    "flabs.tech": {
+      "fingerprint": {
+        "description": "Personal portfolio and engineering playground by Fábio Borges, a full-stack and AI engineer in Brazil. Built with Next.js 16, Mantine, MDX, an AI assistant, and a browser quiz, with Vitest, Playwright, Storybook, and Lighthouse CI.",
+        "topics": [
+          "accessibility",
+          "ai-assistant",
+          "full-stack",
+          "lighthouse-ci",
+          "mantine",
+          "mdx",
+          "nextjs",
+          "playwright",
+          "portfolio",
+          "react",
+          "storybook",
+          "typescript",
+          "vercel",
+          "vitest"
+        ],
+        "signals": [
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/flabs.tech/pull/336",
+            "date": "2026-12-19T22:55:12Z",
+            "title": "P0 improvements and resume content sync",
+            "context": "open pull request #336 updated 2026-12-19: fix(mobile): P0 improvements and resume content sync - ## Description Implements the P0 fixes from auditing the June improvement checklist against the current codebase. Several checklist items (hamburger menu, dark mode, meta tags, Lighthouse CI) already shipped after June; these five gaps were still real: - **Particles (visual unchanged):** keeps 120 dots and comets, but caps canvas DPR at 2 (a DPR-3 phone rasterized 9x CSS pixels per frame for the s"
+          },
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/flabs.tech/pull/332",
+            "date": "2026-12-15T06:26:30Z",
+            "title": "Add S3 image storage helper and upload route",
+            "context": "open pull request #332 updated 2026-12-15: feat: add S3 image storage helper and upload route - First step of the AWS integration: S3-backed image storage. - src/lib/s3.ts: S3 client + uploadFile, deleteFile, getPresignedUrl, publicUrl; credentials come from the SDK default chain. - POST /api/upload: auth-gated multipart upload (5 MB cap, image content types) returning { url, key }. - scripts/upload-images-to-s3.ts + npm run upload:images: one-off migration of public/ images. - next.config.m"
+          },
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/flabs.tech/pull/335",
+            "date": "2026-12-14T16:39:30Z",
+            "title": "Remove latest two opencode blog posts",
+            "context": "merged pull request #335 on 2026-12-14: chore(blog): remove latest two opencode blog posts - ## What Deletes the two most recent OpenCode blog posts by publishedAt: - src/content/blog/mimo-v2.5-removed-from-opencode-go.mdx (2026-09-17) - src/content/blog/opencode-go-session-header-required.mdx (2026-09-07) ## Why Requested removal of the latest two OpenCode-related posts from the site. ## How to test 1. Run grep -r \"mimo-v2.5-removed-from-opencode-go\\|opencode-go-session-header-required\""
+          }
+        ]
+      },
+      "source": "llm"
+    },
     "wormage-demo": {
       "fingerprint": {
         "description": "A turn-based browser artillery game with 2–4 teams, destructible pixel terrain, wind-aware ballistics and AI opponents that simulate the same physics. Built with React 18, TypeScript and PixiJS.",
@@ -25,9 +70,9 @@
           {
             "kind": "open_pr",
             "url": "https://github.com/fworks-tech/wormage-demo/pull/521",
-            "date": "2026-12-18T05:04:37Z",
+            "date": "2026-12-19T20:27:41Z",
             "title": "CPU loot seeking and complete soak invariants",
-            "context": "open pull request #521 updated 2026-12-18: feat(action): CPU loot seeking and complete soak invariants - ## What Follow-up to the #520 audit: implements the two remaining literal gaps that kept #508 and #511 open. - **#508 CPU loot seeking:** when no shot is scheduled (canFire false at the decision), the bot walks to the nearest beneficial crate within ACTION.cpuLootSeekRange (600px): secret when hurt, plate when below max vest, ammo when out of grenades (the only ammo action crates grant). Shared bl"
+            "context": "open pull request #521 updated 2026-12-19: feat(action): CPU loot seeking and complete soak invariants - ## What Follow-up to the #520 audit: implements the two remaining literal gaps that kept #508 and #511 open. - **#508 CPU loot seeking:** when no shot is scheduled (canFire false at the decision), the bot walks to the nearest beneficial crate within ACTION.cpuLootSeekRange (600px): secret when hurt, plate when below max vest, ammo when out of grenades (the only ammo action crates grant). Shared bl"
           },
           {
             "kind": "pr",
@@ -301,44 +346,6 @@
             "date": "2026-12-15T03:38:55Z",
             "title": "Note mcp rate limit in adr-013 follow-up",
             "context": "merged pull request #389 on 2026-12-15: docs(adr): note mcp rate limit in adr-013 follow-up - ## What Adds one follow-up bullet to docs/adr/013-mcp-remote-only.md documenting the MCP docs rate limit introduced in #377 and raised to 120/min in #378. ## Why The ADR-013 follow-up section described the bearer gate for POST /api/mcp/docs but omitted the middleware rate limiter added in #377 (follow-up finding from #377 review, #379). The note reflects the final 120/min budget (same as /api/stud"
-          }
-        ]
-      },
-      "source": "llm"
-    },
-    "flabs.tech": {
-      "fingerprint": {
-        "description": "Personal portfolio and engineering playground by Fábio Borges, a full-stack and AI engineer in Brazil. Built with Next.js 16, Mantine, MDX, an AI assistant, and a browser quiz, with Vitest, Playwright, Storybook, and Lighthouse CI.",
-        "topics": [
-          "accessibility",
-          "ai-assistant",
-          "full-stack",
-          "lighthouse-ci",
-          "mantine",
-          "mdx",
-          "nextjs",
-          "playwright",
-          "portfolio",
-          "react",
-          "storybook",
-          "typescript",
-          "vercel",
-          "vitest"
-        ],
-        "signals": [
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/flabs.tech/pull/332",
-            "date": "2026-12-15T06:26:30Z",
-            "title": "Add S3 image storage helper and upload route",
-            "context": "open pull request #332 updated 2026-12-15: feat: add S3 image storage helper and upload route - First step of the AWS integration: S3-backed image storage. - src/lib/s3.ts: S3 client + uploadFile, deleteFile, getPresignedUrl, publicUrl; credentials come from the SDK default chain. - POST /api/upload: auth-gated multipart upload (5 MB cap, image content types) returning { url, key }. - scripts/upload-images-to-s3.ts + npm run upload:images: one-off migration of public/ images. - next.config.m"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/flabs.tech/pull/335",
-            "date": "2026-12-14T16:39:30Z",
-            "title": "Remove latest two opencode blog posts",
-            "context": "merged pull request #335 on 2026-12-14: chore(blog): remove latest two opencode blog posts - ## What Deletes the two most recent OpenCode blog posts by publishedAt: - src/content/blog/mimo-v2.5-removed-from-opencode-go.mdx (2026-09-17) - src/content/blog/opencode-go-session-header-required.mdx (2026-09-07) ## Why Requested removal of the latest two OpenCode-related posts from the site. ## How to test 1. Run grep -r \"mimo-v2.5-removed-from-opencode-go\\|opencode-go-session-header-required\""
           }
         ]
       },
