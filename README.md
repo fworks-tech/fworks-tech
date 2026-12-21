@@ -34,8 +34,12 @@
 ## Recent Activity
 
 <!-- recent-activity:start -->
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Real-time action mode adds lives, vests, parachute respawns and a smarter bot.
-  A new action mode now gives each worm two lives, a vest that absorbs part of each hit, and a parachute drop after a death with a life left. An open follow-up teaches the bot to walk to crates when it has no shot, picking secret when hurt, armor plates when the vest is not full, and ammo when out of grenades.
+- [**flabs.tech**](https://github.com/fworks-tech/flabs.tech) — Smoother phone browsing and a refreshed resume on the portfolio site
+  Background animation now draws at a lighter resolution on high-resolution phones, so pages take less work per frame while scrolling. Resume content was brought in line with recent work, and site images are moving to cloud storage.
+  [P0 improvements and resume content sync](https://github.com/fworks-tech/flabs.tech/pull/336) · [Add S3 image storage helper and upload route](https://github.com/fworks-tech/flabs.tech/pull/332)
+
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Worms get lives, armor and parachute respawns in a new action mode
+  Alongside turn-based duels, matches can now run in real-time action mode: each worm has two lives, a parachute respawn and armor plates that absorb half of each hit. Bots also walk to nearby loot crates when they have no shot to take.
   [Lives/vest/respawn, rope, CPU bot, HUD and replay soak](https://github.com/fworks-tech/wormage-demo/pull/520) · [CPU loot seeking and complete soak invariants](https://github.com/fworks-tech/wormage-demo/pull/521)
 
 - [**agenthood**](https://github.com/fworks-tech/agenthood) — AI team members no longer default to one provider, and Academy docs read more plainly.
@@ -53,10 +57,6 @@
 - [**agenthood-site**](https://github.com/fworks-tech/agenthood-site) — MCP documentation lookups in Studio are far less likely to be turned away
   The search budget for MCP docs doubled to 120 requests a minute, so ordinary Studio searches no longer run into a limit shared across the whole deployment. The rest of the stretch was housekeeping: steadying a mobile layout check and noting the limit in the design records.
   [Raise mcp docs rate limit to 120/min](https://github.com/fworks-tech/agenthood-site/pull/390) · [Stabilize mobile config bottom-sheet locator](https://github.com/fworks-tech/agenthood-site/pull/391)
-
-- [**flabs.tech**](https://github.com/fworks-tech/flabs.tech) — Two recent OpenCode blog posts have been removed from the site
-  The two most recent OpenCode posts no longer appear on the site. Work is also underway to move images to cloud storage, starting with a signed-in upload capped at five megabytes.
-  [Remove latest two opencode blog posts](https://github.com/fworks-tech/flabs.tech/pull/335) · [Add S3 image storage helper and upload route](https://github.com/fworks-tech/flabs.tech/pull/332)
 <!-- recent-activity:end -->
 
 ---
@@ -196,4 +196,4 @@
 
 ---
 
-*Last updated: Dec 19, 2026
+*Last updated: Dec 20, 2026
