@@ -22,33 +22,33 @@
 
 | Repository | Description | Last Update (MM/DD/YYYY) |
 |---|---|:---:|
-| [flabs.tech](https://github.com/fworks-tech/flabs.tech) | Next.js 16 portfolio and engineering playground — Mantine UI, MDX blog, dynamic OG images, AI assistant, browser quiz, Vitest + Playwright, Storybook 10, axe-core WCAG 2.1 AA checks and Lighthouse CI. Live at [flabs.tech](https://flabs.tech) | 12/14/2026 |
-| [agenthood](https://github.com/fworks-tech/agenthood) | Open-source AI engineering team — 20 portable SKILL.md members, an autonomous TypeScript runtime/CLI, MCP tools and tamper-evident decision provenance, with a companion browser Studio. Published on [npm](https://www.npmjs.com/package/agenthood) | 12/16/2026 |
-| [agenthood-site](https://github.com/fworks-tech/agenthood-site) | Official Agenthood platform — documentation, Academy and a live browser Studio for chatting with 20 AI members and orchestrating multi-agent workspaces. Live at [agenthood.flabs.tech](https://agenthood.flabs.tech) | 12/16/2026 |
+| [flabs.tech](https://github.com/fworks-tech/flabs.tech) | Next.js 16 portfolio and engineering playground — Mantine UI, MDX blog, dynamic OG images, AI assistant, browser quiz, Vitest + Playwright, Storybook 10, axe-core WCAG 2.1 AA checks and Lighthouse CI. Live at [flabs.tech](https://flabs.tech) | 12/21/2026 |
+| [agenthood](https://github.com/fworks-tech/agenthood) | Open-source AI engineering team — 20 portable SKILL.md members, an autonomous TypeScript runtime/CLI, MCP tools and tamper-evident decision provenance, with a companion browser Studio. Published on [npm](https://www.npmjs.com/package/agenthood) | 12/21/2026 |
+| [agenthood-site](https://github.com/fworks-tech/agenthood-site) | Official Agenthood platform — documentation, Academy and a live browser Studio for chatting with 20 AI members and orchestrating multi-agent workspaces. Live at [agenthood.flabs.tech](https://agenthood.flabs.tech) | 12/21/2026 |
 | [atlaslink](https://github.com/fworks-tech/atlaslink) | *(experimental)* Agenthood-powered shared workspace for live human–AI task sessions, with a visual agent DAG, SSE/WebSocket updates, human approval gates and durable SQLite/Postgres storage. Live at [atlas.flabs.tech](https://atlas.flabs.tech) | 12/16/2026 |
 | [chaintelescope](https://github.com/fworks-tech/chaintelescope) | *(under refactor)* Crypto intelligence dashboard — live price trends, watchlists, threshold alerts, RSS news, risk panels and a dashboard-grounded AI assistant in the Streamlit app; a Hapi.js/TypeScript API and React 19 + Vite client are replacing it screen by screen. Live at [chaintelescope.flabs.tech/](https://chaintelescope.flabs.tech/) | 12/16/2026 |
-| [wormage-demo](https://github.com/fworks-tech/wormage-demo) | *(playable demo)* Turn-based browser artillery with 2–4 teams, three worms per team by default, destructible pixel terrain, wind-aware ballistics and AI opponents that forward-simulate the same physics. Built with React 18, strict TypeScript and PixiJS. Live at [wormage.flabs.tech](https://wormage.flabs.tech) | 12/18/2026 |
+| [wormage-demo](https://github.com/fworks-tech/wormage-demo) | *(playable demo)* Turn-based browser artillery with 2–4 teams, three worms per team by default, destructible pixel terrain, wind-aware ballistics and AI opponents that forward-simulate the same physics. Built with React 18, strict TypeScript and PixiJS. Live at [wormage.flabs.tech](https://wormage.flabs.tech) | 12/21/2026 |
 
 ---
 
 ## Recent Activity
 
 <!-- recent-activity:start -->
-- [**flabs.tech**](https://github.com/fworks-tech/flabs.tech) — Smoother phone browsing and a refreshed resume on the portfolio site
-  Background animation now draws at a lighter resolution on high-resolution phones, so pages take less work per frame while scrolling. Resume content was brought in line with recent work, and site images are moving to cloud storage.
-  [P0 improvements and resume content sync](https://github.com/fworks-tech/flabs.tech/pull/336) · [Add S3 image storage helper and upload route](https://github.com/fworks-tech/flabs.tech/pull/332)
+- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Worms now move, shoot and respawn in real time in Action mode
+  A continuous action mode sits alongside turn-based duels: each worm gets two lives, a ballistic vest and a parachute drop when a life remains. A CPU bot and on-screen display round out the first playable slice.
+  [Continuous loop slice — cooldown fire, grenade cook, mob NPC orders](https://github.com/fworks-tech/wormage-demo/pull/516) · [Lives/vest/respawn, rope, CPU bot, HUD and replay soak](https://github.com/fworks-tech/wormage-demo/pull/520)
 
-- [**wormage-demo**](https://github.com/fworks-tech/wormage-demo) — Worms get lives, armor and parachute respawns in a new action mode
-  Alongside turn-based duels, matches can now run in real-time action mode: each worm has two lives, a parachute respawn and armor plates that absorb half of each hit. Bots also walk to nearby loot crates when they have no shot to take.
-  [Lives/vest/respawn, rope, CPU bot, HUD and replay soak](https://github.com/fworks-tech/wormage-demo/pull/520) · [CPU loot seeking and complete soak invariants](https://github.com/fworks-tech/wormage-demo/pull/521)
-
-- [**agenthood**](https://github.com/fworks-tech/agenthood) — AI team members no longer default to one provider, and Academy docs read more plainly.
-  Each member now takes the AI provider from your settings or the one key in your environment instead of a built-in default, so you are not tied to a fixed provider. The Academy lessons were rewritten in a plainer voice.
+- [**agenthood**](https://github.com/fworks-tech/agenthood) — AI team members now use whichever model provider you set
+  The built-in preference for one provider is gone, so each member starts from the provider you choose and falls back when none is set. The Academy documentation was also rewritten in plainer language.
   [Remove built-in provider preference](https://github.com/fworks-tech/agenthood/pull/1205) · [Rewrite prose in a plainer, more human voice](https://github.com/fworks-tech/agenthood/pull/1201)
 
-- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — A new room and editable workspace arrive in the 3.0 release, with project memory.
-  The shared space gets a unified look, a redesigned room and chat flow, a first-run tour, and workspace tabs with clearer empty states. Project MCP and memory are part of the same release, and new sessions start in your inbox project.
-  [v3.0.0](https://github.com/fworks-tech/atlaslink/releases/tag/v3.0.0) · [Add the room, editable workspace, project MCP and memory](https://github.com/fworks-tech/atlaslink/pull/444)
+- [**flabs.tech**](https://github.com/fworks-tech/flabs.tech) — Phone experience gets a pass of fixes and the resume is refreshed
+  The background particles keep their look but render lighter on high-density phone screens, and the resume content is synced. Work is underway to add image storage for uploading pictures to the site.
+  [P0 improvements and resume content sync](https://github.com/fworks-tech/flabs.tech/pull/336) · [Add S3 image storage helper and upload route](https://github.com/fworks-tech/flabs.tech/pull/332)
+
+- [**atlaslink**](https://github.com/fworks-tech/atlaslink) — A shared room, editable workspace and project memory arrive
+  A new room and workspace let people and agents work in the same place, with project MCP and memory alongside. The landing page also now shows a single sign-in button.
+  [Add the room, editable workspace, project MCP and memory](https://github.com/fworks-tech/atlaslink/pull/444) · [Remove redundant my atlas sign-in button](https://github.com/fworks-tech/atlaslink/pull/449)
 
 - [**chaintelescope**](https://github.com/fworks-tech/chaintelescope) — Visiting for the first time no longer shows an error; you just arrive signed out.
   Previously a first visit failed the session check and surfaced as a form error; now it quietly settles into the signed-out state. The hourly news job also moved onto the existing server as the old load-balanced setup was retired.
@@ -196,4 +196,4 @@
 
 ---
 
-*Last updated: Dec 20, 2026
+*Last updated: Dec 26, 2026
