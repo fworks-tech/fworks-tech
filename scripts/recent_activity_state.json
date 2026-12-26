@@ -1,50 +1,5 @@
 {
   "repos": {
-    "flabs.tech": {
-      "fingerprint": {
-        "description": "Personal portfolio and engineering playground by Fábio Borges, a full-stack and AI engineer in Brazil. Built with Next.js 16, Mantine, MDX, an AI assistant, and a browser quiz, with Vitest, Playwright, Storybook, and Lighthouse CI.",
-        "topics": [
-          "accessibility",
-          "ai-assistant",
-          "full-stack",
-          "lighthouse-ci",
-          "mantine",
-          "mdx",
-          "nextjs",
-          "playwright",
-          "portfolio",
-          "react",
-          "storybook",
-          "typescript",
-          "vercel",
-          "vitest"
-        ],
-        "signals": [
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/flabs.tech/pull/336",
-            "date": "2026-12-19T22:55:12Z",
-            "title": "P0 improvements and resume content sync",
-            "context": "open pull request #336 updated 2026-12-19: fix(mobile): P0 improvements and resume content sync - ## Description Implements the P0 fixes from auditing the June improvement checklist against the current codebase. Several checklist items (hamburger menu, dark mode, meta tags, Lighthouse CI) already shipped after June; these five gaps were still real: - **Particles (visual unchanged):** keeps 120 dots and comets, but caps canvas DPR at 2 (a DPR-3 phone rasterized 9x CSS pixels per frame for the s"
-          },
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/flabs.tech/pull/332",
-            "date": "2026-12-15T06:26:30Z",
-            "title": "Add S3 image storage helper and upload route",
-            "context": "open pull request #332 updated 2026-12-15: feat: add S3 image storage helper and upload route - First step of the AWS integration: S3-backed image storage. - src/lib/s3.ts: S3 client + uploadFile, deleteFile, getPresignedUrl, publicUrl; credentials come from the SDK default chain. - POST /api/upload: auth-gated multipart upload (5 MB cap, image content types) returning { url, key }. - scripts/upload-images-to-s3.ts + npm run upload:images: one-off migration of public/ images. - next.config.m"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/flabs.tech/pull/335",
-            "date": "2026-12-14T16:39:30Z",
-            "title": "Remove latest two opencode blog posts",
-            "context": "merged pull request #335 on 2026-12-14: chore(blog): remove latest two opencode blog posts - ## What Deletes the two most recent OpenCode blog posts by publishedAt: - src/content/blog/mimo-v2.5-removed-from-opencode-go.mdx (2026-09-17) - src/content/blog/opencode-go-session-header-required.mdx (2026-09-07) ## Why Requested removal of the latest two OpenCode-related posts from the site. ## How to test 1. Run grep -r \"mimo-v2.5-removed-from-opencode-go\\|opencode-go-session-header-required\""
-          }
-        ]
-      },
-      "source": "llm"
-    },
     "wormage-demo": {
       "fingerprint": {
         "description": "A turn-based browser artillery game with 2–4 teams, destructible pixel terrain, wind-aware ballistics and AI opponents that simulate the same physics. Built with React 18, TypeScript and PixiJS.",
@@ -69,10 +24,24 @@
         "signals": [
           {
             "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/469",
+            "date": "2026-12-22T21:36:23Z",
+            "title": "Add sample pool with synthesized fallback",
+            "context": "open pull request #469 updated 2026-12-22: feat(audio): add sample pool with synthesized fallback - ## What Adds an optional sample pool behind the synthesized sound kit: - SamplePool (src/game/samplePool.ts) loads and decodes .ogg variants listed in public/sounds/sounds.json (manifest only — no audio files ship yet), with per-category and global voice caps, manifest gain and pitch jitter. Every failure (missing manifest/file, bad decode) is silent. - SoundKit.playOrSynth (src/game/audio.ts) pla"
+          },
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/522",
+            "date": "2026-12-21T03:26:04Z",
+            "title": "One-worm roster, individual bots and golden duel baseline",
+            "context": "open pull request #522 updated 2026-12-21: feat(action): one-worm roster, individual bots and golden duel baseline - ## What Works the remaining #492 decision items from ADR 0013, in commit order: 1. **Golden duel baseline** (b564108): new tests/unit/duelGolden.test.ts drives a seeded fort-mode duel with scripted planned shots and pins the final-state hash (tick, winner, kills, worm/mob states) in CI. Hash 2851195119 was recorded from main (4044498) before any engine change on this branch. The pre-action commit"
+          },
+          {
+            "kind": "pr",
             "url": "https://github.com/fworks-tech/wormage-demo/pull/521",
-            "date": "2026-12-19T20:27:41Z",
+            "date": "2026-12-21T01:40:16Z",
             "title": "CPU loot seeking and complete soak invariants",
-            "context": "open pull request #521 updated 2026-12-19: feat(action): CPU loot seeking and complete soak invariants - ## What Follow-up to the #520 audit: implements the two remaining literal gaps that kept #508 and #511 open. - **#508 CPU loot seeking:** when no shot is scheduled (canFire false at the decision), the bot walks to the nearest beneficial crate within ACTION.cpuLootSeekRange (600px): secret when hurt, plate when below max vest, ammo when out of grenades (the only ammo action crates grant). Shared bl"
+            "context": "merged pull request #521 on 2026-12-21: feat(action): CPU loot seeking and complete soak invariants - ## What Follow-up to the #520 audit: implements the two remaining literal gaps that kept #508 and #511 open. - **#508 CPU loot seeking:** when no shot is scheduled (canFire false at the decision), the bot walks to the nearest beneficial crate within ACTION.cpuLootSeekRange (600px): secret when hurt, plate when below max vest, ammo when out of grenades (the only ammo action crates grant). Shared bl"
           },
           {
             "kind": "pr",
@@ -94,20 +63,6 @@
             "date": "2026-12-15T00:34:28Z",
             "title": "Continuous loop slice — cooldown fire, grenade cook, mob NPC orders",
             "context": "merged pull request #516 on 2026-12-15: feat(action): continuous loop slice — cooldown fire, grenade cook, mob NPC orders - ## What First playable slice of real-time action mode (#492), behind the actionMode flag from #515: - **Continuous engine loop:** in action mode update() bypasses turn phases entirely. Each worm is driven by a per-tick ActionInput (setActionInput: moveDir, aimAngle, jump, fire, weapon) sampled every fixed step; stepWorm walk/steer gates accept the per-worm input instead of active-worm/phase checks"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/515",
-            "date": "2026-12-14T21:46:49Z",
-            "title": "ActionMode flag plumbing end to end",
-            "context": "merged pull request #515 on 2026-12-14: feat(action): actionMode flag plumbing end to end - ## What End-to-end plumbing for actionMode (no behaviour change yet): - GameSettings.actionMode / MatchConfig.actionMode, default false; sanitizeSettings accepts only literal true. - Persisted as a match setting in settings v2 (splitSettings/flattenSettings, migration-safe for old saves). - API validation rejects non-boolean actionMode; mock server types, match-record input and keyOf carry it; Lam"
-          },
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/469",
-            "date": "2026-12-12T08:25:11Z",
-            "title": "Add sample pool with synthesized fallback",
-            "context": "open pull request #469 updated 2026-12-12: feat(audio): add sample pool with synthesized fallback - ## What Adds an optional sample pool behind the synthesized sound kit: - SamplePool (src/game/samplePool.ts) loads and decodes .ogg variants listed in public/sounds/sounds.json (manifest only — no audio files ship yet), with per-category and global voice caps, manifest gain and pitch jitter. Every failure (missing manifest/file, bad decode) is silent. - SoundKit.playOrSynth (src/game/audio.ts) pla"
           }
         ]
       },
@@ -138,10 +93,17 @@
         "signals": [
           {
             "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/agenthood/pull/1234",
+            "date": "2026-12-21T06:21:28Z",
+            "title": "Sync OpenCode model catalog",
+            "context": "open pull request #1234 updated 2026-12-21: chore(llm): sync OpenCode model catalog - Automated refresh of src/llm/providers/opencode-catalog.json from https://opencode.ai/zen/v1/models and https://opencode.ai/zen/go/v1/models. Prices, protocols and context windows follow the live catalog. Refs #1098, the tracking issue for this refresh."
+          },
+          {
+            "kind": "open_pr",
             "url": "https://github.com/fworks-tech/agenthood/pull/1209",
-            "date": "2026-12-16T23:40:14Z",
+            "date": "2026-12-21T01:59:27Z",
             "title": "v4.6.1",
-            "context": "open pull request #1209 updated 2026-12-16: chore(release): v4.6.1 - ## 4.6.1(https://github.com/fworks-tech/agenthood/compare/v4.6.0...v4.6.1) (2026-12-16) ### Bug Fixes - **Ci:** repair pr standards workflow and refresh badges (#1208)"
+            "context": "open pull request #1209 updated 2026-12-21: chore(release): v4.6.1 - ## 4.6.1(https://github.com/fworks-tech/agenthood/compare/v4.6.0...v4.6.1) (2026-12-21) ### Bug Fixes - **Ci:** repair pr standards workflow and refresh badges (#1208) ### Dependencies - bump the minor-patch group across 1 directory with 4 updates (#1233) (ff2b5ab) - bump the minor-patch group with 8 updates (#1229) (f3a055c) - bump @anthropic-ai/sdk from 1.18.0 to 1.21.0 (#1232) (39b8996) - bump"
           },
           {
             "kind": "pr",
@@ -170,13 +132,51 @@
             "date": "2026-12-15T08:33:19Z",
             "title": "Rewrite prose in a plainer, more human voice",
             "context": "merged pull request #1201 on 2026-12-15: docs(academy): rewrite prose in a plainer, more human voice - Closes #1200 ## What Rewrites the prose of the Academy docs under docs/academy/ (root docs, level indexes, lessons, skills references, postmortem example) in a plainer, more human voice. ARTICLE_TEMPLATE.md is fixed first so new articles do not reintroduce the pattern. Follow-up review fixes (CodeRabbit #6343715127, #6347038811): corrected factual/accuracy issues surfaced in review (LLM/tool valid"
+          }
+        ]
+      },
+      "source": "llm"
+    },
+    "flabs.tech": {
+      "fingerprint": {
+        "description": "Personal portfolio and engineering playground by Fábio Borges, a full-stack and AI engineer in Brazil. Built with Next.js 16, Mantine, MDX, an AI assistant, and a browser quiz, with Vitest, Playwright, Storybook, and Lighthouse CI.",
+        "topics": [
+          "accessibility",
+          "ai-assistant",
+          "full-stack",
+          "lighthouse-ci",
+          "mantine",
+          "mdx",
+          "nextjs",
+          "playwright",
+          "portfolio",
+          "react",
+          "storybook",
+          "typescript",
+          "vercel",
+          "vitest"
+        ],
+        "signals": [
+          {
+            "kind": "pr",
+            "url": "https://github.com/fworks-tech/flabs.tech/pull/336",
+            "date": "2026-12-21T01:56:05Z",
+            "title": "P0 improvements and resume content sync",
+            "context": "merged pull request #336 on 2026-12-21: fix(mobile): P0 improvements and resume content sync - ## Description Implements the P0 fixes from auditing the June improvement checklist against the current codebase. Several checklist items (hamburger menu, dark mode, meta tags, Lighthouse CI) already shipped after June; these five gaps were still real: - **Particles (visual unchanged):** keeps 120 dots and comets, but caps canvas DPR at 2 (a DPR-3 phone rasterized 9x CSS pixels per frame for the s"
+          },
+          {
+            "kind": "open_pr",
+            "url": "https://github.com/fworks-tech/flabs.tech/pull/332",
+            "date": "2026-12-15T06:26:30Z",
+            "title": "Add S3 image storage helper and upload route",
+            "context": "open pull request #332 updated 2026-12-15: feat: add S3 image storage helper and upload route - First step of the AWS integration: S3-backed image storage. - src/lib/s3.ts: S3 client + uploadFile, deleteFile, getPresignedUrl, publicUrl; credentials come from the SDK default chain. - POST /api/upload: auth-gated multipart upload (5 MB cap, image content types) returning { url, key }. - scripts/upload-images-to-s3.ts + npm run upload:images: one-off migration of public/ images. - next.config.m"
           },
           {
             "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1191",
-            "date": "2026-12-07T22:10:23Z",
-            "title": "Declare @opencode/plugin as optional peer",
-            "context": "merged pull request #1191 on 2026-12-07: fix(npm): declare @opencode/plugin as optional peer - Closes #1175 What changed: - Declares @opencode/plugin as optional peer dependency - Documents companion install for the opencode plugin path - Adds regression test for the peer declaration Why: - dist/opencode-plugin.js imports @opencode/plugin at runtime but it was dev-only, causing ERR_MODULE_NOT_FOUND on plain installs. Moving to dependencies would ship the vulnerable cross-spawn tree to prod,"
+            "url": "https://github.com/fworks-tech/flabs.tech/pull/335",
+            "date": "2026-12-14T16:39:30Z",
+            "title": "Remove latest two opencode blog posts",
+            "context": "merged pull request #335 on 2026-12-14: chore(blog): remove latest two opencode blog posts - ## What Deletes the two most recent OpenCode blog posts by publishedAt: - src/content/blog/mimo-v2.5-removed-from-opencode-go.mdx (2026-09-17) - src/content/blog/opencode-go-session-header-required.mdx (2026-09-07) ## Why Requested removal of the latest two OpenCode-related posts from the site. ## How to test 1. Run grep -r \"mimo-v2.5-removed-from-opencode-go\\|opencode-go-session-header-required\""
           }
         ]
       },
@@ -234,13 +234,6 @@
             "date": "2026-12-16T04:41:22Z",
             "title": "Add the room, editable workspace, project MCP and memory",
             "context": "merged pull request #444 on 2026-12-16: feat(atlas)!: add the room, editable workspace, project MCP and memory - ## Summary - unify the Atlaslink design system across the prioritized Atlas surfaces - refine /atlas room, chat flow, mobile layout and first-run tour - add project sheet navigation with sessions and workspace tabs - improve workspace empty states and shared canvas presentation - make the flow diagram frame its measured graph reliably - default new sessions to the inbox project - fix CodeRabbit re"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/atlaslink/pull/439",
-            "date": "2026-12-10T22:17:03Z",
-            "title": "Prune docker cache when the ec2 disk is tight",
-            "context": "merged pull request #439 on 2026-12-10: ci(deploy): prune docker cache when the ec2 disk is tight - ## What deploy-aws.yml: before docker compose up -d --build, check root disk usage on the EC2 host; when above 70%, run docker builder prune -af and docker image prune -f. One file, +7 lines, no other behavior change. ## Why The stack deploys to a t4g.micro with a 20 GB volume and nothing ever pruned the build cache. On 2026-11-24 a deploy failed with no space left on device mid-build; the instanc"
           }
         ]
       },
