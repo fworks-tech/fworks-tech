@@ -1,45 +1,34 @@
 {
   "repos": {
-    "flabs.tech": {
+    "agenthood": {
       "fingerprint": {
-        "description": "Personal portfolio and engineering playground by Fábio Borges, a full-stack and AI engineer in Brazil. Built with Next.js 16, Mantine, MDX, an AI assistant, and a browser quiz, with Vitest, Playwright, Storybook, and Lighthouse CI.",
+        "description": "Open-source AI engineering team for the whole software lifecycle: 20 portable SKILL.md members, an autonomous TypeScript CLI/runtime, MCP tools, and tamper-evident decision provenance, with a companion browser Studio and docs.",
         "topics": [
-          "accessibility",
-          "ai-assistant",
-          "full-stack",
-          "lighthouse-ci",
-          "mantine",
-          "mdx",
-          "nextjs",
-          "playwright",
-          "portfolio",
-          "react",
-          "storybook",
-          "typescript",
-          "vercel",
-          "vitest"
+          "agent-framework",
+          "agent-skills",
+          "agenthood",
+          "agentic-ai",
+          "audit-trail",
+          "ci-cd",
+          "cli",
+          "developer-tools",
+          "git-hooks",
+          "markdown",
+          "mcp",
+          "multi-agent",
+          "npm",
+          "open-source",
+          "opencode",
+          "provenance",
+          "typescript"
         ],
         "signals": [
           {
             "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/flabs.tech/pull/336",
-            "date": "2026-12-19T22:55:12Z",
-            "title": "P0 improvements and resume content sync",
-            "context": "open pull request #336 updated 2026-12-19: fix(mobile): P0 improvements and resume content sync - ## Description Implements the P0 fixes from auditing the June improvement checklist against the current codebase. Several checklist items (hamburger menu, dark mode, meta tags, Lighthouse CI) already shipped after June; these five gaps were still real: - **Particles (visual unchanged):** keeps 120 dots and comets, but caps canvas DPR at 2 (a DPR-3 phone rasterized 9x CSS pixels per frame for the s"
-          },
-          {
-            "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/flabs.tech/pull/332",
-            "date": "2026-12-15T06:26:30Z",
-            "title": "Add S3 image storage helper and upload route",
-            "context": "open pull request #332 updated 2026-12-15: feat: add S3 image storage helper and upload route - First step of the AWS integration: S3-backed image storage. - src/lib/s3.ts: S3 client + uploadFile, deleteFile, getPresignedUrl, publicUrl; credentials come from the SDK default chain. - POST /api/upload: auth-gated multipart upload (5 MB cap, image content types) returning { url, key }. - scripts/upload-images-to-s3.ts + npm run upload:images: one-off migration of public/ images. - next.config.m"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/flabs.tech/pull/335",
-            "date": "2026-12-14T16:39:30Z",
-            "title": "Remove latest two opencode blog posts",
-            "context": "merged pull request #335 on 2026-12-14: chore(blog): remove latest two opencode blog posts - ## What Deletes the two most recent OpenCode blog posts by publishedAt: - src/content/blog/mimo-v2.5-removed-from-opencode-go.mdx (2026-09-17) - src/content/blog/opencode-go-session-header-required.mdx (2026-09-07) ## Why Requested removal of the latest two OpenCode-related posts from the site. ## How to test 1. Run grep -r \"mimo-v2.5-removed-from-opencode-go\\|opencode-go-session-header-required\""
+            "url": "https://github.com/fworks-tech/agenthood/pull/1234",
+            "date": "2026-12-28T06:22:17Z",
+            "title": "Sync OpenCode model catalog",
+            "context": "open pull request #1234 updated 2026-12-28: chore(llm): sync OpenCode model catalog - Automated refresh of src/llm/providers/opencode-catalog.json from https://opencode.ai/zen/v1/models and https://opencode.ai/zen/go/v1/models. Prices, protocols and context windows follow the live catalog. Refs #1098, the tracking issue for this refresh."
           }
         ]
       },
@@ -69,258 +58,44 @@
         "signals": [
           {
             "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/521",
-            "date": "2026-12-19T20:27:41Z",
-            "title": "CPU loot seeking and complete soak invariants",
-            "context": "open pull request #521 updated 2026-12-19: feat(action): CPU loot seeking and complete soak invariants - ## What Follow-up to the #520 audit: implements the two remaining literal gaps that kept #508 and #511 open. - **#508 CPU loot seeking:** when no shot is scheduled (canFire false at the decision), the bot walks to the nearest beneficial crate within ACTION.cpuLootSeekRange (600px): secret when hurt, plate when below max vest, ammo when out of grenades (the only ammo action crates grant). Shared bl"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/520",
-            "date": "2026-12-18T00:44:40Z",
-            "title": "Lives/vest/respawn, rope, CPU bot, HUD and replay soak",
-            "context": "merged pull request #520 on 2026-12-18: feat(action): lives/vest/respawn, rope, CPU bot, HUD and replay soak - ## What Completes the real-time action-mode battery behind MatchConfig.actionMode (duel unchanged with the flag off): - **#512 lives, vest, parachute respawn** — 2 lives per worm; death with a life left schedules a seeded parachute drop (2.5s, ~140px/s, no fall damage, no iframes) reset to the default loadout with no vest. Ballistic vest: up to 3 plates × 50 durability absorbing 50% of each hit be"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/518",
-            "date": "2026-12-15T08:53:29Z",
-            "title": "Repair subsoil mob connectivity and harden the floor-graph executor",
-            "context": "merged pull request #518 on 2026-12-15: fix(game): repair subsoil mob connectivity and harden the floor-graph executor - ## What Generation connectivity repair for subsoil mobs (#495 continuation), plus planner/executor hardening in the floor graph: - connectMobFloors (terrain): after tunnels and pockets, floods the exact mob floor graph from the centre and far-east surface theatres and makes a bounded repair pass of diagonal connector ramps (bin-spread, mirror-Z, up to 32; crust-breaching landings recorded as entra"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/516",
-            "date": "2026-12-15T00:34:28Z",
-            "title": "Continuous loop slice — cooldown fire, grenade cook, mob NPC orders",
-            "context": "merged pull request #516 on 2026-12-15: feat(action): continuous loop slice — cooldown fire, grenade cook, mob NPC orders - ## What First playable slice of real-time action mode (#492), behind the actionMode flag from #515: - **Continuous engine loop:** in action mode update() bypasses turn phases entirely. Each worm is driven by a per-tick ActionInput (setActionInput: moveDir, aimAngle, jump, fire, weapon) sampled every fixed step; stepWorm walk/steer gates accept the per-worm input instead of active-worm/phase checks"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/wormage-demo/pull/515",
-            "date": "2026-12-14T21:46:49Z",
-            "title": "ActionMode flag plumbing end to end",
-            "context": "merged pull request #515 on 2026-12-14: feat(action): actionMode flag plumbing end to end - ## What End-to-end plumbing for actionMode (no behaviour change yet): - GameSettings.actionMode / MatchConfig.actionMode, default false; sanitizeSettings accepts only literal true. - Persisted as a match setting in settings v2 (splitSettings/flattenSettings, migration-safe for old saves). - API validation rejects non-boolean actionMode; mock server types, match-record input and keyOf carry it; Lam"
-          },
-          {
-            "kind": "open_pr",
             "url": "https://github.com/fworks-tech/wormage-demo/pull/469",
-            "date": "2026-12-12T08:25:11Z",
+            "date": "2026-12-22T21:36:23Z",
             "title": "Add sample pool with synthesized fallback",
-            "context": "open pull request #469 updated 2026-12-12: feat(audio): add sample pool with synthesized fallback - ## What Adds an optional sample pool behind the synthesized sound kit: - SamplePool (src/game/samplePool.ts) loads and decodes .ogg variants listed in public/sounds/sounds.json (manifest only — no audio files ship yet), with per-category and global voice caps, manifest gain and pitch jitter. Every failure (missing manifest/file, bad decode) is silent. - SoundKit.playOrSynth (src/game/audio.ts) pla"
-          }
-        ]
-      },
-      "source": "llm"
-    },
-    "agenthood": {
-      "fingerprint": {
-        "description": "Open-source AI engineering team for the whole software lifecycle: 20 portable SKILL.md members, an autonomous TypeScript CLI/runtime, MCP tools, and tamper-evident decision provenance, with a companion browser Studio and docs.",
-        "topics": [
-          "agent-framework",
-          "agent-skills",
-          "agenthood",
-          "agentic-ai",
-          "audit-trail",
-          "ci-cd",
-          "cli",
-          "developer-tools",
-          "git-hooks",
-          "markdown",
-          "mcp",
-          "multi-agent",
-          "npm",
-          "open-source",
-          "opencode",
-          "provenance",
-          "typescript"
-        ],
-        "signals": [
+            "context": "open pull request #469 updated 2026-12-22: feat(audio): add sample pool with synthesized fallback - ## What Adds an optional sample pool behind the synthesized sound kit: - SamplePool (src/game/samplePool.ts) loads and decodes .ogg variants listed in public/sounds/sounds.json (manifest only — no audio files ship yet), with per-category and global voice caps, manifest gain and pitch jitter. Every failure (missing manifest/file, bad decode) is silent. - SoundKit.playOrSynth (src/game/audio.ts) pla"
+          },
           {
             "kind": "open_pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1209",
-            "date": "2026-12-16T23:40:14Z",
-            "title": "v4.6.1",
-            "context": "open pull request #1209 updated 2026-12-16: chore(release): v4.6.1 - ## 4.6.1(https://github.com/fworks-tech/agenthood/compare/v4.6.0...v4.6.1) (2026-12-16) ### Bug Fixes - **Ci:** repair pr standards workflow and refresh badges (#1208)"
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/522",
+            "date": "2026-12-21T03:26:04Z",
+            "title": "One-worm roster, individual bots and golden duel baseline",
+            "context": "open pull request #522 updated 2026-12-21: feat(action): one-worm roster, individual bots and golden duel baseline - ## What Works the remaining #492 decision items from ADR 0013, in commit order: 1. **Golden duel baseline** (b564108): new tests/unit/duelGolden.test.ts drives a seeded fort-mode duel with scripted planned shots and pins the final-state hash (tick, winner, kills, worm/mob states) in CI. Hash 2851195119 was recorded from main (4044498) before any engine change on this branch. The pre-action commit"
           },
           {
             "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1208",
-            "date": "2026-12-16T23:39:30Z",
-            "title": "Repair pr standards workflow and refresh badges",
-            "context": "merged pull request #1208 on 2026-12-16: fix(ci): repair pr standards workflow and refresh badges - ## What - Fix PR Standards workflow validation failure by moving OPENCODE_API_KEY checks from step if: to env (GitHub Actions does not allow the secrets context in if: conditionals). - Refresh README badges: license/node now use dynamic npm-backed Shields badges; security badge is versioned (v4.6.0). - Refresh docs/security-audit-report.md to v4.6.0 (2026-12-16) with verified gate results. ## Why"
-          },
-          {
-            "kind": "release",
-            "url": "https://github.com/fworks-tech/agenthood/releases/tag/v4.6.0",
-            "date": "2026-12-15T23:08:42Z",
-            "title": "v4.6.0",
-            "context": "release v4.6.0 published 2026-12-15: v4.6.0"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1205",
-            "date": "2026-12-15T10:37:46Z",
-            "title": "Remove built-in provider preference",
-            "context": "merged pull request #1205 on 2026-12-15: feat(llm): remove built-in provider preference - Closes #1204 ## What - Removes preferredProvider: 'opencode-go' from all 20 member specs and the custom-member default in MemberRegistry; MemberSpec.preferredProvider stays as an opt-in host pin only. - MemberRunner resolves the provider from config.provider, then an opt-in host pin, then the providers order. With no provider config it uses the sole provider key in the environment (detectSoleProvi"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1201",
-            "date": "2026-12-15T08:33:19Z",
-            "title": "Rewrite prose in a plainer, more human voice",
-            "context": "merged pull request #1201 on 2026-12-15: docs(academy): rewrite prose in a plainer, more human voice - Closes #1200 ## What Rewrites the prose of the Academy docs under docs/academy/ (root docs, level indexes, lessons, skills references, postmortem example) in a plainer, more human voice. ARTICLE_TEMPLATE.md is fixed first so new articles do not reintroduce the pattern. Follow-up review fixes (CodeRabbit #6343715127, #6347038811): corrected factual/accuracy issues surfaced in review (LLM/tool valid"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood/pull/1191",
-            "date": "2026-12-07T22:10:23Z",
-            "title": "Declare @opencode/plugin as optional peer",
-            "context": "merged pull request #1191 on 2026-12-07: fix(npm): declare @opencode/plugin as optional peer - Closes #1175 What changed: - Declares @opencode/plugin as optional peer dependency - Documents companion install for the opencode plugin path - Adds regression test for the peer declaration Why: - dist/opencode-plugin.js imports @opencode/plugin at runtime but it was dev-only, causing ERR_MODULE_NOT_FOUND on plain installs. Moving to dependencies would ship the vulnerable cross-spawn tree to prod,"
+            "url": "https://github.com/fworks-tech/wormage-demo/pull/521",
+            "date": "2026-12-21T01:40:16Z",
+            "title": "CPU loot seeking and complete soak invariants",
+            "context": "merged pull request #521 on 2026-12-21: feat(action): CPU loot seeking and complete soak invariants - ## What Follow-up to the #520 audit: implements the two remaining literal gaps that kept #508 and #511 open. - **#508 CPU loot seeking:** when no shot is scheduled (canFire false at the decision), the bot walks to the nearest beneficial crate within ACTION.cpuLootSeekRange (600px): secret when hurt, plate when below max vest, ammo when out of grenades (the only ammo action crates grant). Shared bl"
           }
         ]
       },
       "source": "llm"
     },
-    "atlaslink": {
+    "flabs.tech": {
       "fingerprint": {
-        "description": "A shared workspace where people and AI agents complete tasks together, with live progress and human input in one session. Built on Agenthood.",
+        "description": "Personal portfolio and engineering playground by Fábio Borges, a full-stack and AI engineer in Brazil. Built with Next.js 16, Mantine, MDX, an AI assistant, and a browser quiz, with Vitest, Playwright, Storybook, and Lighthouse CI.",
         "topics": [
-          "agent",
-          "agent-orchestration",
-          "agenthood",
-          "agentic-ai",
-          "agentic-workflow",
-          "agents",
-          "ai-agents",
-          "diagram",
-          "fastify",
-          "flowchart",
-          "human-in-the-loop",
-          "multi-agent-systems",
-          "orchestration",
-          "postgresql",
-          "realtime",
-          "sqlite",
-          "subgraph",
-          "typescript",
-          "websocket"
-        ],
-        "signals": [
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/atlaslink/pull/451",
-            "date": "2026-12-16T23:20:01Z",
-            "title": "Drop retired staging health check",
-            "context": "merged pull request #451 on 2026-12-16: ci(deploy): drop retired staging health check - ## What Removes the staging health check from the AWS deploy workflow, keeping only the production health check. ## Why staging.atlas.flabs.tech is no longer used (DNS record removed; both staging and prod pointed to the same host). The deploy workflow should not depend on the retired staging endpoint. ## How to test 1. Review .github/workflows/deploy-aws.yml. 2. Confirm the workflow now checks on"
-          },
-          {
-            "kind": "release",
-            "url": "https://github.com/fworks-tech/atlaslink/releases/tag/v3.0.0",
-            "date": "2026-12-16T05:09:23Z",
-            "title": "v3.0.0",
-            "context": "release v3.0.0 published 2026-12-16: v3.0.0"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/atlaslink/pull/449",
-            "date": "2026-12-16T05:08:37Z",
-            "title": "Remove redundant my atlas sign-in button",
-            "context": "merged pull request #449 on 2026-12-16: fix(landing): remove redundant my atlas sign-in button - ## What Removes the secondary \"My Atlas · sign in\" button from the landing hero, keeping the single primary \"Sign in to open Atlas\" CTA. ## Why The landing page showed two sign-in CTAs pointing to the same destination; the extra button was redundant. ## How to test 1. Open the landing page (/). 2. Confirm only one CTA is shown: \"Sign in to open Atlas\" linking to /login?next=/atlas. 3. Confirm \"My"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/atlaslink/pull/444",
-            "date": "2026-12-16T04:41:22Z",
-            "title": "Add the room, editable workspace, project MCP and memory",
-            "context": "merged pull request #444 on 2026-12-16: feat(atlas)!: add the room, editable workspace, project MCP and memory - ## Summary - unify the Atlaslink design system across the prioritized Atlas surfaces - refine /atlas room, chat flow, mobile layout and first-run tour - add project sheet navigation with sessions and workspace tabs - improve workspace empty states and shared canvas presentation - make the flow diagram frame its measured graph reliably - default new sessions to the inbox project - fix CodeRabbit re"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/atlaslink/pull/439",
-            "date": "2026-12-10T22:17:03Z",
-            "title": "Prune docker cache when the ec2 disk is tight",
-            "context": "merged pull request #439 on 2026-12-10: ci(deploy): prune docker cache when the ec2 disk is tight - ## What deploy-aws.yml: before docker compose up -d --build, check root disk usage on the EC2 host; when above 70%, run docker builder prune -af and docker image prune -f. One file, +7 lines, no other behavior change. ## Why The stack deploys to a t4g.micro with a 20 GB volume and nothing ever pruned the build cache. On 2026-11-24 a deploy failed with no space left on device mid-build; the instanc"
-          }
-        ]
-      },
-      "source": "llm"
-    },
-    "chaintelescope": {
-      "fingerprint": {
-        "description": "Crypto market-intelligence app: live price trends, rights-gated news (SEC + Federal Register), watchlists and simulation-only paper trading in virtual USDT. Python/Streamlit reference app being ported to a Hapi.js + TypeScript API and React/Vite client (pnpm monorepo, AWS ECS/RDS).",
-        "topics": [
-          "crypto-alerts",
-          "cryptocurrency",
-          "dashboard",
-          "data-visualization",
-          "fastapi",
-          "fintech",
-          "hapi",
-          "market-analysis",
-          "monorepo",
-          "news-aggregation",
-          "pandas",
-          "paper-trading",
-          "plotly",
-          "python",
-          "react",
-          "risk-analysis",
-          "streamlit",
-          "typescript",
-          "vite",
-          "watchlist"
-        ],
-        "signals": [
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/249",
-            "date": "2026-12-16T04:06:51Z",
-            "title": "Add dependabot, issue forms, coverage reporting and editor config",
-            "context": "merged pull request #249 on 2026-12-16: chore(repo): add dependabot, issue forms, coverage reporting and editor config - ## What Implements the #141 hygiene items that were still open: weekly Dependabot config (npm at the workspace root, pip in apps/python, GitHub Actions; grouped production/dev updates, max 5 open PRs each); bug and feature issue forms with required reproduction/environment/gate-output fields, plus config.yml linking the existing refactor-spec template (blank issues stay enabled); advisory coverage"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/248",
-            "date": "2026-12-16T02:04:05Z",
-            "title": "Decommission ECS/ALB and run news job on EC2 via SSM",
-            "context": "merged pull request #248 on 2026-12-16: chore(infra): decommission ECS/ALB and run news job on EC2 via SSM - ## What Step 5 of #244 (the DNS flip, step 4, is already live and verified): removes the ECS/ALB stack (lib/api.ts, the deploy-api.yml workflow, four CloudWatch alarms) and re-homes the hourly news writer from a Fargate task to EventBridge → SSM SendCommand on the EC2 instance (lib/jobs.ts: pull chaintelescope/news-job:latest, run with /opt/ct/.env, logs to /aws/ssm/news-job). The instance role ga"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/247",
-            "date": "2026-12-16T00:35:50Z",
-            "title": "Refresh deployment, architecture and status docs for ec2 era",
-            "context": "merged pull request #247 on 2026-12-16: docs: refresh deployment, architecture and status docs for ec2 era - ## What Refreshes the docs that had drifted behind the code: docs/deployment.md (was a Streamlit/VPS-era runbook with a wrong clone URL and a fictional compose file) is rewritten around the actual topology — Vercel rewrites, ECS production path via deploy-api.yml, the deployed EC2 candidate via deploy-ec2.yml pending the #244 DNS cutover, disjoint ECR tag namespaces, and the preserved WEB_ORIGIN/A"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/chaintelescope/pull/246",
-            "date": "2026-12-15T09:15:37Z",
-            "title": "Treat refresh 401 as anonymous instead of a form error",
-            "context": "merged pull request #246 on 2026-12-15: fix(web): treat refresh 401 as anonymous instead of a form error - ## What Treats a 401 from auth/refresh as the expected anonymous state instead of a slice error: the session is cleared and status returns to idle with no error. Login/register 401s (e.g. invalid credentials) and transport failures still surface as errors exactly as before. ## Why On first visit (no refresh cookie), the bootstrap refresh fails with missing_refresh_token, the shared rejected reduce"
-          }
-        ]
-      },
-      "source": "llm"
-    },
-    "agenthood-site": {
-      "fingerprint": {
-        "description": "Official Agenthood platform: documentation, Academy, release news, and a live browser Studio for chatting with 20 AI members and running multi-agent workspaces. Built with Next.js, TypeScript, Mantine, and Tailwind.",
-        "topics": [
-          "academy",
-          "agenthood",
-          "agentic-ai",
-          "ai-agents",
-          "documentation",
+          "accessibility",
+          "ai-assistant",
+          "full-stack",
+          "lighthouse-ci",
           "mantine",
-          "multi-agent",
+          "mdx",
           "nextjs",
           "playwright",
+          "portfolio",
           "react",
-          "sentry",
-          "studio",
-          "tailwindcss",
+          "storybook",
           "typescript",
           "vercel",
           "vitest"
@@ -328,24 +103,10 @@
         "signals": [
           {
             "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood-site/pull/391",
-            "date": "2026-12-15T08:03:24Z",
-            "title": "Stabilize mobile config bottom-sheet locator",
-            "context": "merged pull request #391 on 2026-12-15: test(e2e): stabilize mobile config bottom-sheet locator - ## What Makes the mobile playground config bottom-sheet e2e more robust by using a semantic button locator and explicit visibility checks. ## Why e2e/responsive.spec.ts (\"config opens in the bottom sheet on mobile, no in-page overlay\") flaked with a 60s timeout on PRs #389/#390 and also on main (run 49450917318), while the rest of the Playwright suite passed (156 passed / 1 failed). The test used"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood-site/pull/390",
-            "date": "2026-12-15T03:39:09Z",
-            "title": "Raise mcp docs rate limit to 120/min",
-            "context": "merged pull request #390 on 2026-12-15: fix(middleware): raise mcp docs rate limit to 120/min - ## What Raises the /api/mcp middleware rate limit from 60/min to 120/min (same budget as workspaces) and updates the middleware tests. ## Why The MCP docs limiter is keyed by client IP, but Studio server-to-server self-calls share the same Vercel egress IPs, so the budget is effectively per deploy rather than per user. 60/min can 429 legitimate search calls under normal use (#378, follow-up from #"
-          },
-          {
-            "kind": "pr",
-            "url": "https://github.com/fworks-tech/agenthood-site/pull/389",
-            "date": "2026-12-15T03:38:55Z",
-            "title": "Note mcp rate limit in adr-013 follow-up",
-            "context": "merged pull request #389 on 2026-12-15: docs(adr): note mcp rate limit in adr-013 follow-up - ## What Adds one follow-up bullet to docs/adr/013-mcp-remote-only.md documenting the MCP docs rate limit introduced in #377 and raised to 120/min in #378. ## Why The ADR-013 follow-up section described the bearer gate for POST /api/mcp/docs but omitted the middleware rate limiter added in #377 (follow-up finding from #377 review, #379). The note reflects the final 120/min budget (same as /api/stud"
+            "url": "https://github.com/fworks-tech/flabs.tech/pull/336",
+            "date": "2026-12-21T01:56:05Z",
+            "title": "P0 improvements and resume content sync",
+            "context": "merged pull request #336 on 2026-12-21: fix(mobile): P0 improvements and resume content sync - ## Description Implements the P0 fixes from auditing the June improvement checklist against the current codebase. Several checklist items (hamburger menu, dark mode, meta tags, Lighthouse CI) already shipped after June; these five gaps were still real: - **Particles (visual unchanged):** keeps 120 dots and comets, but caps canvas DPR at 2 (a DPR-3 phone rasterized 9x CSS pixels per frame for the s"
           }
         ]
       },
